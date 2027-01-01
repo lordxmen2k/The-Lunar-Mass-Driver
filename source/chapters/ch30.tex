@@ -1,0 +1,145 @@
+% =====================================================================
+%  Chapter 5 — KIT 30, the loader
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit30-loader.jpg}{Plate 5.1 --- the loader}{The magazine rack of satellites beside the start of the track, the insertion arm and a bucket on the rails, the array field behind. An impression, not a scale drawing.}
+
+\chapter{KIT 30 --- The Loader}
+
+\dek{The magazine, the arm, and the return leg: \nMagCap\ satellites of buffer, a \nCadence\ s cadence, and \nReturnT\ t of low-speed line that brings the bucket home in \nReturnS\ s.}
+
+\begin{kitfacts}
+\kfact{\nMagCap}{satellites in the rack}\hfill
+\kfact{\nReloadsYr}{reloads a year}\hfill
+\kfact{\nReturnT\ t}{return line}\hfill
+\kfact{\nReturnSpeed\ m/s}{bucket's way home}
+\end{kitfacts}
+
+\section{What this kit is}
+
+The loader has two jobs, and the second one is a third track. The first job is small: hold \nMagCap\ satellites in a rack --- \nMagMassT\ t, which is \nMagTime\ minutes of firing --- and seat one of them in a bucket every \nCadence\ s, which takes \nInjectS\ s of the arm's time. The second job is not small. A bucket that has been thrown to the far end has to come back to the start before it can be used again, and the only place it can come back is the corridor it was thrown along. That is \nReturnSegments\ segments of low-speed line, \nReturnKgPerM\ kg to the metre, \nReturnT\ t: the second-largest object in the machine after the track itself.
+
+The return line is not a launcher. It runs at \nReturnSpeed\ m/s --- the bucket comes home over \nCorridorKm\ km in \nReturnS\ s --- and it is built from the same 12 m segment as the track, just lighter because it carries no pulse and no precision. It is the price of a recyclable bucket, and it is the reason Chapter 1's \nLoads\ landings is not the last word: with the return line, the machine totals \nMachineMassT\ t in \nMachineLoads\ landings.
+
+The timing then falls out, and it is tight. A bucket's whole cycle is \nInjectS\ s of injection, \nBucketCycle\ s of flight and \nReturnS\ s of return: \nCadenceUsed\ s. Divided by the \nCadence\ s cadence that is \nBucketsNeeded\ buckets, so the fleet is \nBucketsInService\ and the fleet's cycle is \nTurnaroundS\ s --- \nCadenceSlack\ s of slack, which is the most the return leg can lose before the cadence breaks. A return that took more than \nReturnMax\ s would need a fifth bucket, and a fifth bucket is \nBucketKg\ kg plus a carriage plus a shoe service every \nServiceDays\ days.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The loader and the return line. The station is \nLoaderStationT~t; the line is \nReturnT~t; together \nLoaderKitT~t. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom30}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.30in} P{0.50in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{30-01} & Magazine rack, \nMagCap\ cells, steel frame & 1 & 1.2~t & Holds \nMagTime\ minutes of satellites & \prov{ASSUMED} \\
+\addlinespace
+\pn{30-02} & Insertion arm, two-axis, gripper & 1 & 0.8~t & Seats one satellite in a cradle in \nInjectS~s & \prov{ASSUMED} \\
+\addlinespace
+\pn{30-03} & Cradle alignment jig & 1 & 0.4~t & Puts the bucket under the arm on the axis & \prov{ASSUMED} \\
+\addlinespace
+\pn{30-04} & Return carriage & \nBucketsInService & 0.12~t & Carries one bucket on the return line & \prov{ASSUMED} \\
+\addlinespace
+\pn{30-05} & Return line segment, 12 m, \nReturnKgPerM\ kg/m & \nReturnSegments & \nReturnSegKg~kg & Low-speed line along the corridor & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{Loader and return}} & \thd{\nLoaderKitT~t} & \thd{of which the line is \nReturnT~t} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The magazine is a buffer between a factory and a machine that fire at the same rate. \nShotsDay\ shots a day means \nPayDayT\ t of satellites a day, which means \nReloadsYr\ reloads a year --- forty a day. Nothing on this site is loaded by a person at night: the rack is filled by the arm, and the arm's own supply is a conveyor from a satellite line that KIT 60 has to imagine.
+
+\section{The loader}
+
+\begin{plate}{../figures/plates/kit30-studio.jpg}{Plate 5.2 --- the loader, exploded}{Magazine drum, insertion arm, cradle jig, guide rail, and a bucket in its loading position.}
+
+\end{plate}
+
+\begin{step}{01}{Set the rack and the arm}{\pn{30-01} $\times$ 1, \pn{30-02} $\times$ 1, a line, a plumb bob}
+Stand the rack on its feet beside the start of the track, out of the corridor and off the pads, with its top clear of the arm's swing. Mount the arm on its pedestal so that its gripper reaches both the rack's output cell and the bucket's cradle, and set the arm's axis parallel to the track's centre line. A rack that is out of reach by a centimetre is a satellite that lands on the regolith.
+
+\end{step}
+
+\begin{step}{02}{Seat the cradle jig}{\pn{30-03} $\times$ 1, the bucket, a dial gauge}
+Bolt the jig to the rails at the loading station and check that a bucket sitting in it is square to the arm and square to the track. The jig is the only part of the loader that touches the bucket, so its wear shows up as a bucket that sits a degree off the axis: check it against the track's rail datum every time the shoes are changed.
+
+\end{step}
+
+\begin{step}{03}{Lay the return line}{\pn{30-05} $\times$ \nReturnSegments, jig feet, the same bolts as KIT 10}
+Set the return line along the corridor on the side opposite the array, on its own feet, with the same 12 m segment and a lighter spine. It does not need the track's tolerance --- nothing reaches \nExitV\ m/s on it --- but it does need to be straight enough that a bucket at \nReturnSpeed\ m/s does not walk off its guides. Bolt the joints as KIT 10 taught you, and record them the same way.
+
+\end{step}
+
+\begin{step}{04}{Fit the return carriages}{\pn{30-04} $\times$ \nBucketsInService, the catch end of the track}
+At the catch end, fit a carriage to each bucket as it comes to rest and engage the carriage in the return line. The carriage carries the bucket home at low speed and drops it at the loading station. One carriage per bucket, and one handover at each end: the fewer hands a bucket passes through, the fewer ways the cadence can be lost.
+
+\end{step}
+
+\begin{step}{05}{Bench the loader}{\nMagCap\ mass mock-ups, a stopwatch, the log sheet}
+Load the rack with \nMagCap\ mass mock-ups and run the arm through a full magazine, one injection every \nCadence\ s, timing each. The injection must take \nInjectS\ s or less; the arm's return stroke has to complete inside the same window. Record the timings cell by cell: a slow cell is a cell that will cost a shot at night.
+
+\end{step}
+
+\begin{step}{06}{Prove the cycle}{\nBucketsInService\ buckets, the whole loop, a dummy payload in each}
+Send \nBucketsInService\ buckets round the loop with dummy loads: inject, fly, catch, return. Measure the actual cycle per bucket against \nCadenceUsed\ s and the fleet's cycle against \nTurnaroundS\ s. The cadence survives only while the slack --- \nCadenceSlack\ s --- is positive; write the measured number next to the assumed one and let the smaller one govern.
+
+\end{step}
+
+\begin{step}{07}{Load a magazine}{\nMagCap\ satellites, the clamps, the satellite log}
+Fill the rack, one satellite per cell, clamped and logged by cell number. The rack is the last place a satellite is looked at before it leaves the Moon: the cell record is the only link between a shot in the log and the satellite that made it.
+
+\end{step}
+
+\begin{step}{08}{Accept the loader}{the cycle record, the cell log, the return line record}
+Accept when a full magazine has gone through at the cadence, the return line has carried every bucket home, and the cycle measured on this site is inside \nTurnaroundS\ s. Then hand the loader the count that will govern its life: \nShotsDay\ injections a day, \nReloadsYr\ times a year.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The loader at the baseline. The injection time and the return time are assumptions (\nInjectS~s and \nReturnS~s); the bucket count follows from them and is asserted by the solver. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff30}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Magazine & \nMagCap\ satellites & \nMagMassT\ t, \nMagTime\ minutes of firing at \nCadence\ s \\
+Reloads a year & \nReloadsYr & one magazine is \nPayDayT\ t, which is \nShotsDay\ shots \\
+Injection & \nInjectS\ s & one satellite seated per shot \\
+Return & \nReturnS\ s & \nCorridorKm\ km at \nReturnSpeed\ m/s \\
+Cycle per bucket & \nCadenceUsed\ s & injection, flight and return \\
+Buckets needed & \nBucketsNeeded & the cadence divided into the cycle \\
+Fleet cycle & \nTurnaroundS\ s & \nBucketsInService\ buckets at a \nCadence\ s cadence \\
+Slack & \nCadenceSlack\ s & what the return leg can lose before the cadence breaks \\
+Return line & \nReturnT\ t & \nReturnSegments\ segments of \nReturnKgPerM\ kg/m \\
+Station & \nLoaderStationT\ t & rack, arm, jig and carriages \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item The rack, the arm and the jig are set off the corridor, with the arm's axis parallel to the track.
+\item A full magazine has run at the cadence with every injection inside \nInjectS\ s.
+\item Every bucket completes the loop inside \nTurnaroundS\ s, and the measured slack is written down.
+\item The return line is jointed and recorded to the same pattern as KIT 10's segments.
+\item The cell log links each satellite to its shot.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+The \nInjectS\ s injection and the \nReturnS\ s return are this kit's assumptions, and the bucket count follows from them: a slower arm or a slower return adds buckets. The return line's \nReturnKgPerM\ kg a metre is an assumption about a low-speed line that no study has priced --- and at \nReturnT\ t it is the second-largest object in the machine, which makes it the largest unstudied item in the book. The satellites themselves are KIT 60's; the power that drives the line and the arm is KIT 40's; the log is KIT 80's.
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Mass: \nLoaderKitT\ t --- the station at \nLoaderStationT\ t and the return line at \nReturnT\ t.
+\item Rate: \nMagCap\ satellites a magazine, \nReloadsYr\ reloads a year, \nShotsDay\ injections a day.
+\item Timing: \nCadenceUsed\ s of cycle in a \nTurnaroundS\ s fleet window, \nCadenceSlack\ s to spare.
+\item Parts: five, of which the return line is \nReturnSegments\ segments of a single part number.
+\end{itemize}
+\end{whatit}

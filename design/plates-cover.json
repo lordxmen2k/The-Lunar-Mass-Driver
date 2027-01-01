@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic photograph on the lunar surface at low sun, vertical composition: a long electromagnetic launch track of repeating steel segments with coil housings and a bright rail running from the foreground away to the horizon across grey regolith, the line of the track leading into a deep black star-filled sky, a small Earth above the horizon with one bright glint, long sharp shadows in the dust, crisp detail, cinematic, no text, no labels, no people.",
+      "aspect_ratio": "2:3",
+      "area": "4K",
+      "output_file": "cover_front_plate"
+    },
+    {
+      "prompt": "Photorealistic photograph on the lunar surface at dusk, vertical composition: the head of a launch track in the foreground, a copper-plated carrier bucket sitting on the rails inside the coil mouth, a field of dark solar array panels running away along the horizon, grey regolith, a thin crescent Earth low in a black star-filled sky, cold blue shadow and a warm rim of sunlight, quiet and empty, no text, no labels, no people.",
+      "aspect_ratio": "2:3",
+      "area": "4K",
+      "output_file": "cover_back_plate"
+    }
+  ]
+}

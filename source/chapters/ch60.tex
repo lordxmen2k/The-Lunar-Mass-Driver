@@ -1,0 +1,140 @@
+% =====================================================================
+%  Chapter 8 — KIT 60, the payload
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit60-orbit.jpg}{Plate 8.1 --- the payload, in orbit}{What the machine makes: a \nPayloadKg\ kg satellite, thrown off the Moon and captured at the far end. An impression, not a scale drawing.}
+
+\chapter{KIT 60 --- The Payload}
+
+\dek{The only expendable part of the machine: \nPayloadKg\ kg, built to \nAccelG\ g, released at \nExitV\ m/s and \nVinf\ m/s past escape. \nShotsYr\ of them a year.}
+
+\begin{kitfacts}
+\kfact{\nPayloadKg\ kg}{one satellite}\hfill
+\kfact{\nAccelG\ g}{the design limit}\hfill
+\kfact{\nShotsYr}{a year}\hfill
+\kfact{\nVinf\ m/s}{past escape}
+\end{kitfacts}
+
+\section{What this kit is}
+
+The satellite is the point of the machine and the only part of it that is used once. It is \nPayloadKg\ kg: small for a satellite, enormous for a mass driver --- the 1978 MIT reference design threw 3.8 kg pellets, and everything between 3.8 kg and a working spacecraft is a design choice this book makes and defends. ST-1 throws a satellite that can do something, and the price of that choice is the whole of the machine's size.
+
+Two numbers bound the payload. The first is \nAccelG\ g: \nAccel\ m/s$^2$ along the throw axis, held for \nTimeS\ s. A structure built to survive that is not hard to design, but nothing on the satellite may be forgotten --- a bracket, an antenna, a folded panel --- because the cradle in KIT 20 will hold the satellite to the axis and the track will deliver exactly \nAccelG\ g to every kilogram of it. The second is \nPayloadKg\ kg out of \nMovingKg\ kg moving: \nPayloadMovingPct\ per cent of the shot is payload, which is why the bucket is \nBucketKg\ kg and why its energy is recovered.
+
+Then the throw does the rest. At \nExitV\ m/s the satellite is \nVinf\ m/s past lunar escape: it does not fall back, it leaves. What happens at the far end --- capture into an orbit, a heat shield, a kick stage --- is the last part of this kit and the first part any real programme would think about: a satellite that arrives at Earth with \nVinf\ m/s of excess speed is a satellite that needs something to stop it. KIT 60 carries the interface: the clamp ring that holds it in the cradle and the capture item that goes with it.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{One satellite: five parts, \nPayloadKg~kg, the five masses asserted to add up by the solver. The satellite is not part of the machine's mass; it is thrown. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom60}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.26in} P{0.46in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{60-01} & Bus structure, rated to \nAccelG~g & 1 & \nPayBus~kg & Carries the four other parts through \nAccel\ m/s$^2$ & \prov{ASSUMED} \\
+\addlinespace
+\pn{60-02} & Power: solar panels and battery & 1 & \nPayPower~kg & Works after release; does nothing during the throw & \prov{ASSUMED} \\
+\addlinespace
+\pn{60-03} & Instrument & 1 & \nPayInstr~kg & The reason the satellite exists & \prov{ASSUMED} \\
+\addlinespace
+\pn{60-04} & Attitude control: wheels and thrusters & 1 & \nPayAtt~kg & Points the payload once it is in orbit & \prov{ASSUMED} \\
+\addlinespace
+\pn{60-05} & Clamp ring and capture interface & 1 & \nPayCapture~kg & Holds the satellite in the cradle; the heat shield or kick & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{One satellite}} & \thd{\nPayloadKg~kg} & \thd{and \nPayloadMovingPct\ per cent of the moving mass} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The satellite}
+
+\begin{plate}{../figures/plates/kit60-studio.jpg}{Plate 8.2 --- one satellite, exploded}{Bus, solar panel, dish, instrument, clamp ring and capture shell: the five parts and the two interfaces.}
+
+\end{plate}
+
+\begin{step}{01}{Bench the bus}{\pn{60-01} $\times$ 1, a proof-load rig, a dial gauge}
+Build the bus to the \nAccelG\ g load path first and prove it: load the bus to the design acceleration on a rig and measure its deflections. The \nAccelG\ g is not an abstraction; it is \nAccel\ m/s$^2$ applied at the cradle and it has to travel through every bolted joint between the cradle and the instrument. Record the deflections. A bus that flexes by a millimetre at \nAccelG\ g moves the centre of mass off the axis as it flies.
+
+\end{step}
+
+\begin{step}{02}{Fit the power}{\pn{60-02} $\times$ 1, the panels, the battery}
+Fit the solar panels folded and the battery inside the bus. The panels are the largest area on the satellite and the most likely to be damaged by the acceleration: check their hinges and their stowage clamps against \nAccelG\ g before they are fitted, because a panel that opens during the throw is debris in the bore.
+
+\end{step}
+
+\begin{step}{03}{Fit the instrument}{\pn{60-03} $\times$ 1, the optical bench, the shims}
+Mount the instrument on its bench and shim it so that its axis is parallel to the satellite's. The instrument is the reason for the tolerance: at \nAccelG\ g every shim is a load path, and a pointed instrument on a deflected bench is a satellite that looks at the wrong part of the sky after it has been thrown.
+
+\end{step}
+
+\begin{step}{04}{Fit the attitude control}{\pn{60-04} $\times$ 1, the wheels, spin balance}
+Fit the reaction wheels on their own brackets and spin-balance the satellite. The wheels are the heaviest rotating parts on the payload; a wheel that is out of balance by a gram is a vibration that the instrument will see for its whole life.
+
+\end{step}
+
+\begin{step}{05}{Fit the capture interface}{\pn{60-05} $\times$ 1, the clamp ring, the shell}
+Fit the clamp ring to the bus and the capture item to the ring. The ring is what KIT 20's cradle grips; the item is what stops the satellite at the far end. Both are interfaces this book cannot design alone: the ring is drawn here, and the capture item is the first thing a real programme would size.
+
+\end{step}
+
+\begin{step}{06}{Weigh and balance}{the platform scale, the balance stand, the record}
+Weigh the finished satellite and confirm \nPayloadKg\ kg; measure its centre of mass, and check that it falls inside the cradle's tolerance (\nPayloadKg\ kg is thrown, and the cradle holds it to the axis). Record mass, centre and inertia; the log in KIT 80 reads the satellite by serial, and the serial starts here.
+
+\end{step}
+
+\begin{step}{07}{Hand over to the loader}{the cradle, the clamps, KIT 20's step 07}
+Deliver the satellite to the loader, clamp it in the cradle at the recorded torque and arm the release. The satellite has no power on the pad and nothing to do until it is in orbit: the throw is entirely the machine's job.
+
+\end{step}
+
+\begin{step}{08}{Hand over to capture}{the release at \nExitV\ m/s, the far end}
+After release the satellite is on its own at \nExitV\ m/s with \nVinf\ m/s past escape. Capture, orbit insertion and the first contact with the ground are the last interface this kit names and the first it hands to others: ST-1's job ends when the cradle opens.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The payload at the baseline. Everything here is per satellite except the rate rows; the rate is the machine's, and it is the number that makes the payload the bottleneck. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff60}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+One satellite & \nPayloadKg\ kg & five parts, \nPayloadMovingPct\ per cent of the moving mass \\
+Design acceleration & \nAccelG\ g & \nAccel\ m/s$^2$ for \nTimeS\ s \\
+Exit speed & \nExitV\ m/s & \nVinf\ m/s past escape at \nEscape\ m/s \\
+Satellites a day & \nShotsDay & one per \nCadence\ s, all day \\
+Satellites a year & \nShotsYr & \nTonnage\ t of payload \\
+Tonnage a day & \nPayDayT\ t & \nPayloadKg\ kg times \nShotsDay \\
+Against 2025 & \nOrbitRatio$\times$ & \nOrbitMassT\ t put in orbit in 2025 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Mass: \nPayloadKg\ kg --- bus \nPayBus, power \nPayPower, instrument \nPayInstr, attitude \nPayAtt, interface \nPayCapture\ (kg).
+\item Load: \nAccelG\ g along the throw axis for \nTimeS\ s.
+\item Rate: \nShotsDay\ a day, \nShotsYr\ a year, \nPayDayT\ t a day.
+\item Scale: \nOrbitRatio\ times the mass the world put in orbit in 2025.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item The bus has been proof-loaded to \nAccelG\ g and its deflections recorded.
+\item The satellite weighs \nPayloadKg\ kg and its centre of mass is inside the cradle tolerance.
+\item Every stowed item --- panel, antenna, instrument --- is clamped for \nAccelG\ g.
+\item The clamp ring fits KIT 20's cradle and the release interface has been proven on the bench.
+\item The serial number, mass, centre and inertia are on the record and linked to the loader's cell log.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+\nPayloadKg\ kg and \nAccelG\ g are this book's assumptions about the payload, and they are the two numbers that set everything else: the mass sets the bucket, the acceleration sets the track, and the product sets the cost. A real programme would trade both up --- a 500 kg satellite at 10 g halves the track's power and doubles its length --- and the trade table in Chapter 1 is the instrument for doing it. Capture at the far end is out of this kit's scope and is the first question a real programme asks: \nVinf\ m/s past lunar escape is not an orbit, and something has to take it out.

@@ -1,0 +1,105 @@
+% =====================================================================
+%  Front cover — The Lunar Mass Driver
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  The plate is the track on the plain; typography is vector over it and
+%  the legibility scrim is drawn here, not baked into the photograph.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\input{identity.tex}
+\input{numbers.tex}
+\definecolor{ink}{HTML}{F5EFE2}
+\definecolor{inkdim}{HTML}{D9CDB8}
+\definecolor{accent}{HTML}{E2AC63}
+\definecolor{accentdim}{HTML}{C08F4E}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\scrimtop}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^1.7}%
+    \pgfmathsetmacro{\ya}{9-(#1)*(\t+(1/60))}%
+    \pgfmathsetmacro{\yb}{9-(#1)*\t}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+\newcommand{\scrimbottom}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^0.70}%
+    \pgfmathsetmacro{\ya}{(#1)*\t}%
+    \pgfmathsetmacro{\yb}{(#1)*(\t+(1/60))}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=center,inner sep=0] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/plates/cover_front_plate.jpg}};
+
+  \fill[black,opacity=0.16] (current page.south west) rectangle (current page.north east);
+  \scrimtop{2.6}{0.88}
+  \scrimbottom{5.2}{0.97}
+
+  % top rail
+  \fill[accent] ([xshift=0.62in,yshift=8.56in]current page.south west)
+         rectangle ([xshift=5.38in,yshift=8.575in]current page.south west);
+  \node[anchor=south west,inner sep=0,text=inkdim] at ([xshift=0.62in,yshift=8.66in]current page.south west)
+    {\fontsize{6.8}{8.2}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=13}\MakeUppercase{\bookImprint}\enspace\textperiodcentered\enspace\MakeUppercase{\bookEdition}};
+
+  % title
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.42in]current page.south west)
+    {\fontsize{33}{36}\selectfont\sffamily\bfseries THE LUNAR};
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=6.68in]current page.south west)
+    {\fontsize{33}{36}\selectfont\sffamily\bfseries MASS DRIVER};
+
+  \fill[accent] ([xshift=0.62in,yshift=6.48in]current page.south west)
+         rectangle ([xshift=3.30in,yshift=6.498in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=accent,text width=3.9in,align=left] at ([xshift=0.62in,yshift=5.92in]current page.south west)
+    {\fontsize{12.8}{16.4}\selectfont\sffamily A Kit-by-Kit Manual for a Satellite Thrower};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=2.12in]current page.south west)
+    {\ttfamily\fontsize{7.0}{8.6}\selectfont
+     \addfontfeatures{LetterSpace=11}NINE KITS \textperiodcentered\ ONE SOLVER \textperiodcentered\ \nMachineMassT\ TONNES};
+
+  % author and imprint
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.34in]current page.south west)
+    {\fontsize{11.6}{13.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+  \fill[accent] ([xshift=0.62in,yshift=1.16in]current page.south west)
+         rectangle ([xshift=1.30in,yshift=1.175in]current page.south west);
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=4.3in,align=left] at ([xshift=0.62in,yshift=0.40in]current page.south west)
+    {\fontsize{7.8}{10.8}\selectfont\sffamily
+     \bookImprint\enspace\textperiodcentered\enspace \bookEdition\enspace\textperiodcentered\enspace Facts current to \bookFactsDate\\
+     Licensed under the \bookLicense\enspace\textperiodcentered\enspace DOI \bookDOI};
+\end{tikzpicture}
+\null
+\end{document}

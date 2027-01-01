@@ -94,8 +94,8 @@ if gen.exists():
     if g:
         gen_pages = int(g.group(1))
 check("the colophon extent matches the page count",
-      gen_pages is not None and pages > 0 and gen_pages == pages,
-      "colophon %s, book %d" % (gen_pages, pages))
+      gen_pages is not None and pages > 2 and gen_pages == pages - 2,
+      "colophon %s, book %d (%d with covers)" % (gen_pages, max(pages - 2, 0), pages))
 
 # ---- the printed numbers are the solver's numbers ----------------------
 r = subprocess.run(["python3", "build/make_numbers.py", "--check"],
@@ -120,8 +120,8 @@ check("the key figures are printed in the book", not missing,
       ("not found: " + ", ".join(missing)) if missing else "%d checked" % 14)
 
 # ---- the part numbers of the sample kit are all on the page -------------
-parts = ["10-01", "10-02", "10-03", "10-04", "10-05",
-         "20-01", "20-02", "20-03", "20-04", "20-05"]
+parts = ["%d-0%d" % (kit, pid) for kit in (0, 10, 20, 30, 40, 50, 60, 70, 80)
+         for pid in (1, 2, 3, 4, 5)]
 absent = [p for p in parts if p.replace("-", "\u2010") not in text
           and p not in text]
 check("every part number appears in the book", not absent,
@@ -163,6 +163,28 @@ try:
           ("; ".join(bad)) if bad else "%d plates, 5024x3360" % len(plates_used))
 except Exception as exc:
     check("the plates are present at full resolution", False, str(exc)[:70])
+
+# ---- the covers are full bleed and dark ---------------------------------
+TMP.mkdir(parents=True, exist_ok=True)
+try:
+    from PIL import Image
+    for label, p in (("front", 1), ("back", pages)):
+        for f in TMP.glob("cover-*.png"):
+            f.unlink()
+        run("pdftoppm -png -r 24 -f %d -l %d %s %s/cover" % (p, p, PDF, TMP))
+        got = sorted(TMP.glob("cover-*.png"))
+        if not got:
+            raise RuntimeError("no page image for the %s cover" % label)
+        im = Image.open(got[0]).convert("L")
+        hist = im.histogram()
+        total = sum(hist) or 1
+        dark = sum(hist[:60]) / float(total)
+        check("%s cover is a full-bleed plate" % label, dark > 0.35,
+              "%.2f dark" % dark)
+except Exception as exc:
+    check("covers render", False, str(exc)[:70])
+finally:
+    shutil.rmtree(TMP, ignore_errors=True)
 
 # ---- blank pages, by ink coverage --------------------------------------
 TMP.mkdir(parents=True, exist_ok=True)

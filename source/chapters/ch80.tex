@@ -1,0 +1,136 @@
+% =====================================================================
+%  Chapter 10 — KIT 80, the operations
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit80-night.jpg}{Plate 10.1 --- one shot away}{The shot leaving the far end of the track, its light on the rail, and the Earth where the payload is going. The machine runs for a year at a time; this kit is the year. An impression, not a scale drawing.}
+
+\chapter{KIT 80 --- The Operations}
+
+\dek{The only kit that is flown once: \nSparesT\ t a year of shoes, armature plates and bolts, a stop every \nServiceDays\ days, and a machine that is firing \nAvailability\% of the year.}
+
+\begin{kitfacts}
+\kfact{\nShotsYr}{shots a year}\hfill
+\kfact{\nServiceDays\ d}{between stops}\hfill
+\kfact{\nAvailability\%}{available}\hfill
+\kfact{\nSparesT\ t}{spares a year}
+\end{kitfacts}
+
+\section{What this kit is}
+
+KIT 80 is the only kit in this book that is not flown once. The other eight are built and then they are the machine; this one is what the machine eats: \nShoeSetsYr\ shoe sets, \nArmatureSetsYr\ armature plate pairs, \nBoltSetsYr\ bolt sets, one inspection kit and one log --- \nSparesT\ t in all, ordered again every year, for as long as the machine fires.
+
+Start with the rate it is ordered against. At a shot every \nCadence\ s the machine fires \nShotsDay\ shots a day and \nShotsYr\ a year, which is \nTonnage\ t of payload. That is the schedule. Nothing on the rail survives a year of it untouched. The ceramic shoes that hold a bucket in the guide rail are worth \nShoeLife\ shots --- that is the kit's assumption, and the first thing this kit is for is to measure it --- so a year takes \nShoeSetsYr\ sets, and a set has to be changed every \nServiceDays\ days. Each of those stops is \nMaintH\ hours: \nDownHours\ hours a year, \nAvailability\% availability, \nEffShots\ shots and \nEffTonnage\ t instead of the schedule's \nTonnage.
+
+Those two numbers are the whole argument, and there are two ways to pay for a shoe change. The baseline stops the machine for \nMaintH\ hours and charges the year the \nDownHours\ hours --- \nOpsLostPct\% of it. The other way is to pull one bucket out of the fleet and keep firing, but the fleet has no spare: \nBucketsInService\ buckets are all in service, one bucket's trip takes \nCadenceUsed\ s against a slot of four times \nCadence\ s, and the slack in that slot is \nCadenceSlack\ s. Take one bucket out and the machine fires at \nCadenceThree\ s, \nCadenceThreeLoss\% slower, which costs about what the stop costs. Neither way is free; the point of the kit is that the choice is made on purpose.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The operations kit: one year of consumables, \nSparesT~t. The quantities are what \nShotsYr\ shots wear out at the assumed lives. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom80}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.30in} P{0.46in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{80-01} & Ceramic shoe set, both sides of one bucket & \nShoeSetsYr & \nBucketShoe~kg & Wears out in \nShoeLife\ shots: the guide surfaces & \prov{ASSUMED} \\
+\addlinespace
+\pn{80-02} & Armature plate pair, copper, one bucket & \nArmatureSetsYr & \nBucketArm~kg & Replaced in place every \nArmatureLife\ shots & \prov{ASSUMED} \\
+\addlinespace
+\pn{80-03} & Bolt set, 24 A286, one joint & \nBoltSetsYr & \nBoltSetKg~kg & Joints re-bolted at a 1\% a year rate & \prov{ASSUMED} \\
+\addlinespace
+\pn{80-04} & Inspection kit: gauges, wrenches, borescope & 1 & \nInspectKg~kg & The tools every other row in this table needs & \prov{ASSUMED} \\
+\addlinespace
+\pn{80-05} & Site log, bound, one a year & 1 & \nLogKg~kg & The record that survives the power going off & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{A year of spares}} & \thd{\nSparesT~t} & \thd{flown in, not built in} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The spares}
+
+\begin{plate}{../figures/plates/kit80-studio.jpg}{Plate 10.2 --- one year's spares}{Shoe set, armature stack, bolt set with the wrench, the inspection case and the log: the five parts, on a bench.}
+
+\end{plate}
+
+\begin{step}{01}{Open the year's log}{\pn{80-05} $\times$ 1, the counter, the date}
+Open the log on the first shot of the year and put the date, the counter and the satellite's serial in it. Every shot that follows gets one line: the serial, the bucket, the coils that fired, the energy the catch returned, and the array's state. KIT 50 prints that line from its own record; the bound log is the copy that cannot be lost with a power supply.
+\end{step}
+
+\begin{step}{02}{Gauge a shoe set}{the bore gauge from \pn{80-04}, a bucket at the rail, the wear record}
+Pull a bucket at a thousand shots and measure the ceramic: the guide face, the two side faces, and the gap to the rail. The number you are looking for is the one \nShoeLife\ was assumed from. Shoe life is the assumption that sets the whole kit's schedule; if the ceramic lasts half as long, the stops double and the availability falls by the same again.
+\end{step}
+
+\begin{step}{03}{Change a shoe set}{a spare set \pn{80-01} $\times$ 1, the torque driver, the log}
+Stop the machine, take the bucket out of the fleet, and change both sides of the shoe set. It is one stop, \nMaintH\ hours, and it is the stop the whole year is charged for: \nShoeSetsYr\ of them, \nDownHours\ hours, \nAvailability\% availability. Do the change on the bench KIT 70 built, with the bucket on its cradle, not on the rail.
+\end{step}
+
+\begin{step}{04}{Change an armature pair}{a spare pair \pn{80-02} $\times$ 1, the puller, the log}
+Every \nArmatureLife\ shots the copper plates come off and a new pair goes on: \nArmatureSetsYr\ pairs a year. The plates are the bucket's conductor, not its structure; they are replaced in place, shimmed to the same gap, and the gap goes in the log with the date. A plate that is re-fitted without the gap recorded is a shot that will be fired at the wrong timing.
+\end{step}
+
+\begin{step}{05}{Re-bolt a joint}{a spare bolt set \pn{80-03} $\times$ 1, the torque wrench, the joint record}
+A share of the joints is re-bolted each year --- \nBoltSetsYr\ sets, 24 bolts a set, out of \nBolts\ on the machine --- and every bolt taken out is replaced, not re-torqued, because a bolt that has been run to its torque once is a bolt that has been used. The joint's number goes in the record with the date and the torque.
+\end{step}
+
+\begin{step}{06}{Inspect the catch}{the borescope from \pn{80-04}, the catch bore, the liner}
+Walk the catch track at \nCatchG\ g with the borescope: the bore of every segment, the liner, the bore caps that came off at commissioning, and the coil faces where the bucket stopped. The catch sees the same bucket at \nCatchG\ g that the accelerator saw at \nAccelG\ g, and it is the half of the machine that has no motor to tell you it is unhappy.
+\end{step}
+
+\begin{step}{07}{Count the year}{the log, the counter, the totals}
+Close the log. The scheduled year was \nShotsYr\ shots; the stops cost \nDownHours\ hours; the machine fired \nEffShots\ shots and threw \nEffTonnage\ t. Compare the measured shoe life with the \nShoeLife\ shots the table was ordered on and write the difference on the first page of next year's log, because that difference is the only number this kit exists to produce.
+\end{step}
+
+\begin{step}{08}{Restock}{the order: \nShoeSetsYr\ shoe sets, \nArmatureSetsYr\ armature pairs, \nBoltSetsYr\ bolt sets, one \pn{80-04}, one \pn{80-05}}
+Order next year from the measured lives, not from the assumed ones. \nSparesT\ t is the assumed year --- \nSparesShoesT\ t of shoes, \nSparesArmT\ t of armature, the bolts, the tools and the log --- and every kilogram of it has to come off the Earth, which is the one respect in which this kit is like every other kit in the book.
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The operating year at the baseline. The schedule is KIT 30's; the stops are this kit's, and they are the only thing in the book that is charged against the year. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff80}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.72in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Shots a day & \nShotsDay & at one shot every \nCadence\ s, if nothing stops \\
+Shots a year & \nShotsYr & the day rate over the year \\
+Shoe life & \nShoeLife\ shots & assumed; this kit's number to measure \\
+Service interval & \nServiceDays\ d & \nShoeLife\ shots at \nShotsDay\ a day \\
+Stop per service & \nMaintH\ h & one set, one bucket, one log line \\
+Hours down & \nDownHours\ h & \nShoeSetsYr\ stops at \nMaintH\ h each \\
+Availability & \nAvailability\% & the year less the stops \\
+Effective shots & \nEffShots & the schedule at that availability \\
+Effective payload & \nEffTonnage\ t & \nEffShots\ shots of \nPayloadKg\ kg \\
+Spares & \nSparesT\ t & shoes \nSparesShoesT, armature \nSparesArmT, bolts, tools, log \\
+The other way to pay & \nCadenceThree\ s & 3 buckets, \nCadenceThreeLoss\% slower \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Parts: \nSparesT\ t a year --- \nShoeSetsYr\ shoe sets, \nArmatureSetsYr\ armature pairs, \nBoltSetsYr\ bolt sets, one inspection kit, one log.
+\item Stops: \nShoeSetsYr\ a year, every \nServiceDays\ days, \nMaintH\ hours each, \nDownHours\ hours a year.
+\item The result: \nAvailability\% availability, \nEffShots\ shots, \nEffTonnage\ t of payload.
+\item Or: 3 buckets at \nCadenceThree\ s, \nCadenceThreeLoss\% slower, and no stop at all.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item Every shot in the year is in the log with its serial, bucket, coils, catch energy and array state.
+\item Every shoe set removed is measured, and the wear curve is drawn against the \nShoeLife\ shots the next order is based on.
+\item A shoe change is one stop of \nMaintH\ hours on one bucket, and the machine is back at \nCadence\ s when the stop ends.
+\item Every re-bolted joint has 24 new bolts in it, torqued and recorded, not 24 old bolts re-torqued.
+\item The year closes at \nEffShots\ shots, \nEffTonnage\ t and \nDownHours\ hours of stops, and the three agree with the log.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+The shoe life and the stop are assumptions --- \nShoeLife\ shots and \nMaintH\ hours --- and everything this chapter prints is arithmetic on them. The availability counts one failure mode, the shoes, and no other: it does not count a bucket lost, a pulse unit failed, a catch coil shorted, or the night that KIT 40 charges at \nNightIdleT\ t a year. There is no spare bucket, so a bucket damaged between services is a machine at \nCadenceThree\ s until it is repaired. And the ratio of measured to assumed shoe life is the only number that changes every other number in the chapter; a programme that wants \nAvailability\% of a year with the real wear rate is building KIT 80 twice, not the same kit ordered twice.

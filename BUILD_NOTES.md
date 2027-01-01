@@ -9,9 +9,13 @@
    (the acceleration-trade rows and its closing rule), `solverout.tex` (the
    report, verbatim) and `inputsout.tex` (the input dataclass, cut out of the
    live file). `--check` fails if any of the four is stale.
-3. `build/count_words.py` counts prose with the verbatim blocks removed.
-4. XeLaTeX runs, then the page count is written into `source/generated.tex` and
-   the book is re-typeset until the colophon's extent settles.
+3. `build/make_covers.sh` typesets the front and back covers, which are two
+   standalone documents; `source/main.tex` includes them as full-bleed plates on
+   the first and last page.
+4. `build/count_words.py` counts prose with the verbatim blocks removed.
+5. XeLaTeX runs, then the page count is written into `source/generated.tex` and
+   the book is re-typeset until the colophon's extent settles. The count is the
+   interior pages: the two cover leaves are subtracted.
 5. `build/verify.py` checks the finished PDF and exits non-zero on any failure.
 
 ## Traps that cost time here

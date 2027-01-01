@@ -1,0 +1,142 @@
+% =====================================================================
+%  Chapter 9 — KIT 70, the assembly
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit70-site.jpg}{Plate 9.1 --- the bench on site}{The shelter with a segment on its jig, the crane, and the track growing away from it. An impression, not a scale drawing.}
+
+\chapter{KIT 70 --- The Assembly}
+
+\dek{The kit that puts the others together: \nRecBenches\ benches, \nAssemblyCrew\ people, \nAssemblyT\ t of tooling, \nBolts\ bolts --- \nFourBenchDays\ days instead of \nBenchDays.}
+
+\begin{kitfacts}
+\kfact{\nBenchDays\ d}{one bench}\hfill
+\kfact{\nFourBenchDays\ d}{four benches}\hfill
+\kfact{\nCrewHours}{crew-hours}\hfill
+\kfact{\nBolts}{bolts}
+\end{kitfacts}
+
+\section{What this kit is}
+
+KIT 70 is the assembly kit, and it exists because of one number in KIT 10: \nBenchDays\ days. That is how long the track takes with one bench, and it is not a labour shortage --- it is a rate. A bench turns out \nSegsPerDayBench\ segments a day at \nBenchH\ hour a segment over a \nWorkday\ hour day, which is \nRateBenchT\ t a day; four benches is \nRateFleetT\ t a day; and \nTrackMassT\ t divided by \nRateFleetT\ t a day is \nFourBenchDays\ days. The whole argument of this kit is in that division.
+
+The tooling is small next to the machine: \nAssemblyT\ t in all --- \nRecBenches\ benches, \nRecBenches\ jigs, one crane, one shelter, and a cap for every bore. The crew is \nAssemblyCrew\ people: two on each bench and two on the line. The bolts are \nBolts\ and every one is recorded. And the thing being built, at the end of the \nFourBenchDays\ days, is the whole machine: \nMachineMassT\ t, in \nMachineLoads\ landings, repaying its mass in \nMachinePayback\ days of running.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The assembly kit: \nAssemblyT~t of tooling, flown in before any segment. The bore caps are one per segment and stay on until the catch track is complete. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom70}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.26in} P{0.46in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{70-01} & Assembly bench, \nBenchAreaOne\ m$^2$ & \nRecBenches & 1.5~t & Four saddles and a datum: where a segment is built & \prov{ASSUMED} \\
+\addlinespace
+\pn{70-02} & Segment jig, 12 m & \nRecBenches & 1.2~t & Holds the segment on the line; sets the joint & \prov{ASSUMED} \\
+\addlinespace
+\pn{70-03} & Site crane with spreader bar & 1 & 3.0~t & The only thing that lifts \nSegMassT~t & \prov{ASSUMED} \\
+\addlinespace
+\pn{70-04} & Work shelter, open-sided & 1 & 8.0~t & Shade for the bench; not a habitat & \prov{ASSUMED} \\
+\addlinespace
+\pn{70-05} & Bore cap & \nSegTotal & 0.5~kg & Keeps regolith out of the bore until the catch is complete & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{Assembly kit}} & \thd{\nAssemblyT~t} & \thd{and a crew of \nAssemblyCrew} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The line}
+
+\begin{plate}{../figures/plates/kit70-studio.jpg}{Plate 9.2 --- the bench, with its jig and spreader}{Bench, jig and crane: the three things that turn \nBenchDays\ days into \nFourBenchDays.}
+
+\end{plate}
+
+\begin{step}{01}{Erect the shelter}{\pn{70-04} $\times$ 1, the footings, the anchor pins}
+Set the shelter on its footings with the open side away from the array and the sun, so that the bench is in shade and the track is in view. It is not a habitat: it is a roof against a sun that does not set for \nNightDays\ days at a stretch and a wall against the regolith that a landing throws. Anchor it against the thermal cycle, not against wind --- there is no wind.
+
+\end{step}
+
+\begin{step}{02}{Set the benches}{\pn{70-01} $\times$ \nRecBenches, the level, the datum plate}
+Stand the \nRecBenches\ benches on their footings under the shelter, each with its four saddles on a common datum, and level all four to the same plate. The bench is where the segment's straightness is decided: a bench that is two millimetres out across its twelve metres is a segment that arrives at the line two millimetres out, and KIT 10's flange gap will not close.
+
+\end{step}
+
+\begin{step}{03}{Set the jigs}{\pn{70-02} $\times$ \nRecBenches, the track datum, the guide pins}
+Set the jigs on the line where the segments will be installed: one per bench, or shared if the line runs slower than the bench (it does). Each jig carries the flange reference and the guide pins; check it against the track datum before the first segment goes on it, and re-check after every tenth joint.
+
+\end{step}
+
+\begin{step}{04}{Place the crane and the spreader}{\pn{70-03} $\times$ 1, the spreader bar, the slings}
+Place the crane to serve both the bench and the line, with the spreader bar hung so that a segment lifts level from its two hard points. The segment weighs \nSegMassT\ t --- \nSegWeightKN\ kN on the Moon --- and the crane is rated for the crane's own rating, not the segment's weight: a load that is light here is still a mass that can swing and break a toe.
+
+\end{step}
+
+\begin{step}{05}{Build the first segment}{KIT 10 steps 01 to 05, \nSegMassT\ t}
+Run KIT 10's steps 01 to 05 on bench one: spine, coils, rail, bus, and the bench test. Time it. The first segment takes whatever it takes; the number that matters is the fourth, and the number this kit is built on is \nBenchH\ hour.
+
+\end{step}
+
+\begin{step}{06}{Set the line rate}{the stopwatch, the segment log, the eight-hour day}
+Measure the rate from the fourth segment onwards: segments a day, hours a segment, and the slowest station on the bench. \nSegsPerDayBench\ segments a day is \nBenchH\ hour a segment over a \nWorkday\ hour day; if the bench runs slower than that, add a bench rather than a worker, because the bench is the bottleneck and people are not.
+
+\end{step}
+
+\begin{step}{07}{Hand over to the line}{KIT 10 steps 06 to 08, the joint record}
+Each finished segment goes to the line team, two people, who set it, bolt it and record it. The line team can do a segment every \nLineH\ hour and a half, which is faster than any bench can make one: the line waits, and the wait is the reason the bench count is the plan.
+
+\end{step}
+
+\begin{step}{08}{Close the machine}{the record, the last joint, the totals}
+Close the last joint, archive the record, and count what has been built: \nSegTotal\ segments, \nJoints\ joints, \nBolts\ bolts, \nSegTotal\ bore caps removed. The machine now totalled is \nMachineMassT\ t --- the track, the return line, the power kit, the loader, the control and every bucket --- flown in \nMachineLoads\ landings.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The assembly at the baseline. Everything follows from KIT 10's segment and the bench hours assumed there (\nBenchH\ hour on the bench, \nLineH\ hour on the line, \nCrewN\ crew a team). \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff70}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Segments & \nSegTotal & \nSegAccel\ accelerator and \nSegCatch\ catch \\
+Bench rate & \nSegsPerDayBench\ a day & \nWorkday\ hour day at \nBenchH\ hour a segment \\
+Tonnage a day & \nRateBenchT\ t & one bench; \nRateFleetT\ t with \nRecBenches \\
+Days, one bench & \nBenchDays & the segment count over the rate \\
+Days, four benches & \nFourBenchDays & the same work, four benches in parallel \\
+Days, four times slower & \nSlowDays & if the bench takes 4 hours a segment \\
+Crew-hours & \nCrewHours & \nCrewN\ on the bench, \nCrewN\ on the line \\
+Joints and bolts & \nJoints\ / \nBolts & every joint recorded, every bolt torqued \\
+Assembly kit & \nAssemblyT\ t & benches, jigs, crane, shelter, bore caps \\
+The machine & \nMachineMassT\ t & every kit, in \nMachineLoads\ landings \\
+Mass payback & \nMachinePayback\ days & at \nTonnage\ t a year \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Tooling: \nAssemblyT\ t --- \nRecBenches\ benches of \nBenchAreaOne\ m$^2$ (\nBenchArea\ m$^2$ in all), \nRecBenches\ jigs, one crane, one shelter, \nSegTotal\ bore caps.
+\item Crew: \nAssemblyCrew\ people, \nCrewHours\ crew-hours.
+\item Time: \nBenchDays\ days with one bench; \nFourBenchDays\ days with four.
+\item The result: \nMachineMassT\ t in \nMachineLoads\ landings, repaying its mass in \nMachinePayback\ days.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item The benches and jigs share one datum, and every jig is re-checked after every tenth joint.
+\item The crane lifts a segment level from its two hard points, and the spreader stays on the hook.
+\item The measured rate is recorded: segments a day, hours a segment, the slowest station.
+\item Every segment's bore cap is fitted until the catch track is complete, and removed when it is.
+\item The record closes: \nSegTotal\ segments, \nJoints\ joints, \nBolts\ bolts, \nMachineMassT\ t.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+The bench hours are KIT 10's assumption and this kit's to measure; the first four segments will tell the truth about them, and if the bench takes four hours a segment the track is \nSlowDays\ days of work and the plan needs more than four benches. The shelter is unpressurised here because the crew works in suits; a programme that wants people in shirtsleeves is building a different site, and this book does not price a habitat. What is settled is the rate, and the rate is the whole machine's schedule: \nFourBenchDays\ days.

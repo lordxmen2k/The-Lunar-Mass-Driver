@@ -1,7 +1,7 @@
 % =====================================================================
-%  Chapter 3 — KIT 20, the bucket and the catch
+%  Chapter 4 — KIT 20, the bucket and the catch
 % =====================================================================
-\platepage{0pt}{../figures/plates/kit20-release.jpg}{Plate 3.1 --- the release}{The satellite clear of the track, the carrier at the mouth of the catch track behind it. There is no motor on the payload and no exhaust: everything it has, the machine gave it in \nTimeS\ s. An impression, not a scale drawing.}
+\platepage{0pt}{../figures/plates/kit20-release.jpg}{Plate 4.1 --- the release}{The satellite clear of the track, the carrier at the mouth of the catch track behind it. There is no motor on the payload and no exhaust: everything it has, the machine gave it in \nTimeS\ s. An impression, not a scale drawing.}
 
 \chapter{KIT 20 --- The Bucket}
 
@@ -56,7 +56,7 @@ Two of the five parts are wear items and two are precision items. The shoes wear
 
 \section{The bucket}
 
-\begin{plate}{../figures/plates/kit20-studio.jpg}{Plate 3.2 --- one bucket, exploded}{In order along the line: the carrier frame, the copper armature plates, the cradle, the release pin, and the satellite they hold. The plate is the order of assembly below.}
+\begin{plate}{../figures/plates/kit20-studio.jpg}{Plate 4.2 --- one bucket, exploded}{In order along the line: the carrier frame, the copper armature plates, the cradle, the release pin, and the satellite they hold. The plate is the order of assembly below.}
 
 \end{plate}
 
@@ -112,7 +112,7 @@ The bucket stops at \nCatchG\ g in \nCatchTime\ s. Then it is inspected on the l
 \thd{} & \thd{Value} & \thd{How it follows} \\
 \midrule
 One bucket & \nBucketKg\ kg & \nBucketWeightN\ N on the Moon; two people and a cradle \\
-Buckets in service & \nBucketsInService & \nBucketSetT\ t in all, less than one segment \\
+Buckets in service & \nBucketsInService & \nBucketSetT\ t in all, one segment's worth \\
 Cycle per bucket & \nBucketCycle\ s & \nTimeS\ s accelerating plus \nCatchTime\ s stopping \\
 Turnaround available & \nTurnaroundS\ s & \nBucketsInService\ buckets at a \nCadence\ s cadence \\
 Shoe sets a year & \nShoeSetsYr & at \nShoeLife\ shots a set; the only consumable \\
@@ -123,7 +123,7 @@ Payload clear of the catch & \nCatchClearS\ s & at \nExitV\ m/s the satellite cr
 \end{tabularx}
 \end{table}
 
-Three things in that table decide the design. The first is the cycle: a bucket that accelerates for \nTimeS\ s and stops for \nCatchTime\ s is busy for \nBucketCycle\ s out of every \nCadence, so at this cadence a single bucket could serve \emph{if} it got back to the loader in time. Whether it does is the return leg, and the return leg is not in this kit: the baseline carries \nBucketsInService\ buckets and therefore \nTurnaroundS\ s of turnaround, and KIT 30 owns the answer.
+Three things in that table decide the design. The first is the cycle: a bucket is in flight for \nBucketCycle\ s and then has to get back to the loader. KIT 30 prices that return at \nReturnS\ s, which makes the whole cycle \nCadenceUsed\ s and therefore forces a fleet of \nBucketsInService\ buckets --- \nBucketsNeeded\ is the count the cadence demands --- and gives the fleet \nTurnaroundS\ s of cycle with \nCadenceSlack\ s to spare. The fleet size is not a choice; it is what falls out of the return leg.
 
 The second is the consumable. \nShoeSetsYr\ sets of shoes a year is the only part of this kit that is used up at rate; everything else is inspected and kept. A launcher that throws \nShotsYr\ shots a year has to be able to make and ship \nShoeSetsYr\ sets a year, or it stops for want of a part that weighs a few kilograms.
 

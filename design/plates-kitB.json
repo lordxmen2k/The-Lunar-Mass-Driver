@@ -1,0 +1,40 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an exploded view of a compact satellite, parts floating along a diagonal line — a box-shaped spacecraft bus, a folded solar array panel, a dish antenna, an instrument package with a lens, a circular clamp ring and a small heat-shield shell; soft studio lighting, gold and silver thermal foil, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit60-studio"
+    },
+    {
+      "prompt": "Photorealistic photograph in low Earth orbit: a compact satellite with deployed solar arrays and a dish antenna floating against the curved limb of the Earth, ocean and clouds below, sunlight coming from one side, deep black space above, sharp detail, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit60-orbit"
+    },
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an assembly and test bench on a dark floor, an aluminium alignment jig on four feet holding a steel track segment on saddles, a spreader bar and lifting sling hanging above, a torque wrench, a plug gauge set and a sealed parts crate beside the bench; soft industrial lighting, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit70-studio"
+    },
+    {
+      "prompt": "Photorealistic photograph on the lunar surface at low sun: an open unpressurised work shelter with a bench and a track segment on a jig, a small four-wheeled rover with a crane arm beside it, two more segments lying on saddles, and a partly built steel track running away to the horizon, grey regolith with long sharp shadows, black airless sky, Earth above, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit70-site"
+    },
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: spares and inspection equipment arranged on a dark surface — a small crate holding four white ceramic guide shoes, a stack of copper armature plates, a tray of steel bolts, a torque wrench, a padded case and an open inspection log book with blank pages; soft studio lighting, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit80-studio"
+    },
+    {
+      "prompt": "Photorealistic night photograph on the lunar surface: a long launch track in darkness with a few small work lights along it, a brilliant streak of light leaving the end of the track and rising across a star-filled black sky, grey regolith in the foreground lit faintly, Earth visible above the horizon, long exposure, sharp detail, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit80-night"
+    }
+  ]
+}

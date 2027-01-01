@@ -1,0 +1,115 @@
+% =====================================================================
+%  Back cover — The Lunar Mass Driver
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  The plate is the head of the track at dusk, a different image from the
+%  front; the blurb sits on a ruled band that is drawn here.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\input{identity.tex}
+\input{numbers.tex}
+\definecolor{ink}{HTML}{F5EFE2}
+\definecolor{inkdim}{HTML}{CDBFAA}
+\definecolor{accent}{HTML}{E2AC63}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\scrimtop}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^1.6}%
+    \pgfmathsetmacro{\ya}{9-(#1)*(\t+(1/60))}%
+    \pgfmathsetmacro{\yb}{9-(#1)*\t}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+\newcommand{\scrimbottom}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^0.55}%
+    \pgfmathsetmacro{\ya}{(#1)*\t}%
+    \pgfmathsetmacro{\yb}{(#1)*(\t+(1/60))}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=center,inner sep=0] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/plates/cover_back_plate.jpg}};
+
+  \fill[black,opacity=0.22] (current page.south west) rectangle (current page.north east);
+  \scrimtop{2.3}{0.88}
+  \scrimbottom{1.9}{0.90}
+
+  % top label
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=8.52in]current page.south west)
+    {\ttfamily\fontsize{6.8}{8.2}\selectfont
+     \addfontfeatures{LetterSpace=14}THE LUNAR MASS DRIVER};
+  \fill[accent] ([xshift=0.62in,yshift=8.38in]current page.south west)
+         rectangle ([xshift=5.38in,yshift=8.395in]current page.south west);
+
+  % the blurb band, ruled by a single vertical accent
+  \fill[black,opacity=0.74]
+    ([xshift=0in,yshift=3.10in]current page.south west)
+    rectangle ([xshift=6in,yshift=6.38in]current page.south west);
+  \fill[accent]
+    ([xshift=0.62in,yshift=3.10in]current page.south west)
+    rectangle ([xshift=0.665in,yshift=6.38in]current page.south west);
+
+  \node[anchor=north west,inner sep=0,text=ink,align=justify,
+        text width=4.22in] at ([xshift=0.90in,yshift=6.14in]current page.south west)
+    {\fontsize{8.6}{12.0}\selectfont\sffamily
+     Half a century of lunar mass-driver studies has given a mission, a mass
+     model and a cost. None of them has printed the parts list.\par\vspace{5pt}
+     This book builds one reference machine, ST-1, as nine kits: the site, the
+     track, the bucket, the loader, the power, the control, the payload, the
+     assembly, and the year of operations. \nSegTotal\ segments of \nSegMassT\ t,
+     \nJoints\ joints, \nBolts\ bolts, \nMachineMassT\ t flown in \nMachineLoads\ landings
+     --- and then \nTonnage\ t of payload a year, thrown off the Moon at \nExitV\ m/s
+     by a machine that carries no propellant.\par\vspace{5pt}
+     Every figure is computed by the book's own solver and typeset from its
+     output, so the number on the page and the number in the design cannot
+     differ. Every assumption is tagged. Every kit ends with what it does not
+     settle.\par\vspace{5pt}
+     For engineers who want the bill of materials, and for anyone who has
+     wondered what it actually takes to build a catapult on the Moon.};
+
+  % author and credits
+  \fill[accent] ([xshift=0.62in,yshift=1.38in]current page.south west)
+         rectangle ([xshift=1.30in,yshift=1.395in]current page.south west);
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.02in]current page.south west)
+    {\fontsize{11.6}{13.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=4.6in,align=left] at ([xshift=0.62in,yshift=0.34in]current page.south west)
+    {\fontsize{7.8}{10.8}\selectfont\sffamily
+     \bookImprint\enspace\textperiodcentered\enspace \bookEdition\enspace\textperiodcentered\enspace Facts current to \bookFactsDate\\
+     Licensed under the \bookLicense\enspace\textperiodcentered\enspace \mbox{DOI \bookDOI}\\[3pt]
+     \bookRepository};
+\end{tikzpicture}
+\null
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic photograph on the lunar surface at low sun: the start of a long steel launch track with a vertical magazine rack of compact satellites standing beside it, a short insertion arm reaching toward a copper-clad carrier bucket sitting on the rails, a solar array field in the background, grey regolith and sharp long shadows, black airless sky with exactly one small Earth high in the sky, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit30-loader2"
+    }
+  ]
+}

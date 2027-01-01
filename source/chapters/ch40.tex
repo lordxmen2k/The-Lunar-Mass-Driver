@@ -1,0 +1,144 @@
+% =====================================================================
+%  Chapter 6 — KIT 40, the power
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit40-power.jpg}{Plate 6.1 --- the power field}{Array rows, radiator panels and the substation that holds the shot, beside the track. An impression, not a scale drawing.}
+
+\chapter{KIT 40 --- The Power}
+
+\dek{\nSolarHa\ ha of array, a \nBufferKWh\ kWh buffer for every shot, \nPtermMW\ MW at the instant of release, and a \nNightTJ\ TJ lunar night that this kit has to answer for.}
+
+\begin{kitfacts}
+\kfact{\nPavgMW\ MW}{average demand}\hfill
+\kfact{\nPtermMW\ MW}{at release}\hfill
+\kfact{\nBufferKWh\ kWh}{shot buffer}\hfill
+\kfact{\nNightTJ\ TJ}{one lunar night}
+\end{kitfacts}
+
+\section{What this kit is}
+
+The power kit is the answer to one sentence: \nPavgMW\ MW on average, \nPpeakMW\ MW averaged over the shot, \nPtermMW\ MW in the instant before release. Everything in this kit follows from the gap between those three numbers.
+
+The array is \nSolarArea\ m$^2$ --- \nSolarHa\ ha at \nSolarKw\ kW/m$^2$ --- which is \nSolarPanels\ panels of \nSolarPanelArea\ m$^2$ and \nSolarPanelsT\ t. It supplies the average and nothing more. The shot itself is carried by the buffer: \nBufferGJ\ GJ, \nBufferKWh\ kWh, in \nBufferModules\ modules of \nBufModGJ\ GJ, \nBufferModulesT\ t of capacitance or flywheel, which is discharged in \nTimeS\ s and refilled in \nRechargeS\ s from the array. Between the buffer and the coils sit \nPulseUnits\ pulse units, one for every \nPulseEvery\ segments, \nPulseUnitsT\ t in all: the switch and the transformer that turn a capacitor bank's slow discharge into a travelling field.
+
+Heat is the third number. The drive loses \nDriveLossMW\ MW continuously and the catch loses \nCatchLossMW\ MW, so the machine has \nHeatMW\ MW to reject for as long as it runs. At \nRadiatorKw\ kW/m$^2$ that is \nRadiatorArea\ m$^2$ of radiator --- \nRadiatorHa\ ha, \nRadiatorPanels\ panels, \nRadiatorPanelsT\ t --- sitting in vacuum next to an array that is trying to collect sunlight. The two cannot see each other; the site has room for both, and KIT 00 sized the corridor for the track, not for the array, which is why the array field is measured in hectares of its own.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The power kit: \nPowerKitT~t. The buffer is sized to the drive input of one shot, the pulse units to one per \nPulseEvery\ segments, the radiator to the heat the drive and the catch reject. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom40}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.32in} P{0.46in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{40-01} & Solar panel, \nSolarPanelArea\ m$^2$ & \nSolarPanels & \nSolarPanelKg~kg & Collects \nPavgMW~MW average at \nSolarKw\ kW/m$^2$ & \prov{ASSUMED} \\
+\addlinespace
+\pn{40-02} & Buffer module, \nBufModGJ\ GJ & \nBufferModules & \nBufModT~t & Holds one shot; discharges in \nTimeS~s, refills in \nRechargeS~s & \prov{ASSUMED} \\
+\addlinespace
+\pn{40-03} & Pulse unit & \nPulseUnits & \nPulseT~t & One per \nPulseEvery\ segments: switch, transformer, bus tap & \prov{ASSUMED} \\
+\addlinespace
+\pn{40-04} & Radiator panel, \nRadPanelArea\ m$^2$ & \nRadiatorPanels & \nRadPanelKg~kg & Rejects \nHeatMW~MW at \nRadiatorKw\ kW/m$^2$ & \prov{ASSUMED} \\
+\addlinespace
+\pn{40-05} & Cable and gland & \nSegTotal & \nCableKg~kg & One per segment, track and return line & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{Power kit}} & \thd{\nPowerKitT~t} & \thd{of which the array is \nSolarPanelsT\ t} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The power field}
+
+\begin{plate}{../figures/plates/kit40-studio.jpg}{Plate 6.2 --- the power kit, exploded}{Panel, buffer module, pulse unit, radiator panel and cable gland: the five parts that turn sunlight into a shot.}
+
+\end{plate}
+
+\begin{step}{01}{Lay the array}{\pn{40-01} $\times$ \nSolarPanels, posts, tilt jig}
+Set the array rows in the field KIT 00 cleared, on posts, tilted for the site's latitude, with a clear sightline to the sun at both ends of the lunar day. Every panel gets its own serial and its own health check before it is connected: a dead panel in a string of forty is found by the string test, not by looking at it.
+
+\end{step}
+
+\begin{step}{02}{Run the bus}{\pn{40-05} $\times$ \nSegTotal, clamps, gland kits}
+Run the DC bus along the track and the return line, one cable and gland per segment, on the side of the spine away from the payload's exit. Leave a service loop at every joint: a joint that is bolted is a joint that moves by a millimetre, and a cable without a loop will break at the clamp before it breaks at the connector.
+
+\end{step}
+
+\begin{step}{03}{Set the buffer}{\pn{40-02} $\times$ \nBufferModules, the bus, the discharge monitor}
+Rack the buffer modules next to the pulse units they feed, and connect them to the bus through the discharge switch. Each module is rated for one shot's share of \nBufferGJ\ GJ; the bank has \nBufferModules\ of them, \nBufferModulesT\ t, and it holds \nBufferKWh\ kWh --- a minute's worth of the machine, and then a \nRechargeS\ s refill.
+
+\end{step}
+
+\begin{step}{04}{Set the pulse units}{\pn{40-03} $\times$ \nPulseUnits, the segment taps, the timing leads}
+Set a pulse unit at every \nPulseEvery th segment joint, connect its bus tap to that segment's bus bar and its timing lead to KIT 50. The unit is the transformer that turns the bank's discharge into a field that travels at \nExitV\ m/s down the track; a unit that fires late is a bucket that is pulled backwards for a metre.
+
+\end{step}
+
+\begin{step}{05}{Fit the radiators}{\pn{40-04} $\times$ \nRadiatorPanels, the heat-pipe loop, the catch coils}
+Fit the radiator panels on the side of the track away from the array, connected to the same loop that cools the catch coils. They reject \nHeatMW\ MW continuously at \nRadiatorKw\ kW/m$^2$: \nRadiatorHa\ ha of them, which is a third of the array's own area and sits beside it in permanent shade of its own making.
+
+\end{step}
+
+\begin{step}{06}{Test the bank under load}{a dummy load, the discharge monitor, the pulse log}
+Discharge the bank into a dummy load at the full shot energy, \nBufferGJ\ GJ, and record the sag at the terminals. The buffer must deliver \nPtermMW\ MW for the last metre of a shot, and a bank that sags by a tenth is a bucket that leaves the track at \nExitV\ m/s minus a tenth. Record the measured sag against the design; only the measured number goes to KIT 50.
+
+\end{step}
+
+\begin{step}{07}{Answer the night}{the site's sun record, the storage, the reactor, the calendar}
+At a lunar night the array is dark for \nNightDays\ days. \nPavgMW\ MW for \nNightDays\ days is \nNightTJ\ TJ, which is sixteen thousand times the shot buffer: it is not something the buffer can hold. Either the site keeps the sun (a polar ridge, KIT 00's survey), or the machine carries a reactor, or it fires half the year and the year is \nNightIdleT\ t. This step is a decision, not an assembly.
+
+\end{step}
+
+\begin{step}{08}{Accept the power}{the array test, the bank test, the heat record}
+Accept when the array delivers \nPavgMW\ MW at noon, the bank delivers one full shot with the recorded sag, the radiators hold the loop at temperature for a full shot, and the night decision is written into the operating plan.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The power kit at the baseline. The array yield, the drive efficiency and the radiator's specific rate are assumptions; the areas follow from them. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff40}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Array area & \nSolarArea\ m$^2$ & \nSolarHa\ ha at \nSolarKw\ kW/m$^2$ \\
+Panels & \nSolarPanels & \nSolarPanelsT\ t, \nSolarPanelArea\ m$^2$ each \\
+Average power & \nPavgMW\ MW & \nDriveGJ\ GJ a shot at \nCadence\ s \\
+Release power & \nPtermMW\ MW & \nMovingKg\ kg at \nAccelG\ g leaving at \nExitV\ m/s \\
+Buffer & \nBufferGJ\ GJ & \nBufferModules\ modules; refilled in \nRechargeS\ s \\
+Pulse units & \nPulseUnits & one per \nPulseEvery\ segments, \nPulseUnitsT\ t \\
+Heat & \nHeatMW\ MW & drive \nDriveLossMW\ MW plus catch \nCatchLossMW\ MW \\
+Radiator & \nRadiatorArea\ m$^2$ & \nRadiatorHa\ ha at \nRadiatorKw\ kW/m$^2$ \\
+Night & \nNightTJ\ TJ & \nPavgMW\ MW for \nNightDays\ days \\
+Night idle & \nNightIdleT\ t & the year at half rate if the machine sleeps \\
+Kit mass & \nPowerKitT\ t & panels, modules, units, radiators, cables \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Mass: \nPowerKitT\ t --- array \nSolarPanelsT\ t, buffer \nBufferModulesT\ t, pulse units \nPulseUnitsT\ t, radiators \nRadiatorPanelsT\ t, cables \nCablesT\ t.
+\item Area: \nSolarHa\ ha of array and \nRadiatorHa\ ha of radiator, sited apart.
+\item Energy: \nArrayTJ\ TJ a year into the machine, \nRecovTJ\ TJ of it recovered from the catch.
+\item Decision: the night --- \nNightTJ\ TJ, and no buffer will hold it.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item The array delivers \nPavgMW\ MW at site noon, string by string.
+\item The bank delivers one full shot at \nBufferGJ\ GJ with the sag recorded.
+\item The pulse units are timed to the segment taps and reach \nPtermMW\ MW at release.
+\item The radiator loop holds temperature for a full shot at \nHeatMW\ MW.
+\item The night decision is written down: site, reactor or calendar.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+Three of this kit's inputs are assumptions with large consequences: \nSolarKw\ kW/m$^2$ of array yield (a polar ridge does better than the lunar equator, and the array's area is inversely proportional to it), \nDrivePct\ per cent of drive efficiency (the loss goes straight into the radiator), and \nRadiatorKw\ kW/m$^2$ (a hotter loop is smaller and less efficient). The night decision is the one that is not an assumption but a choice, and it is the one the whole economics of the machine turns on: \nNightIdleT\ t a year is what the wrong answer costs.

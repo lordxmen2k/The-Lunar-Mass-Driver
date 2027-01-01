@@ -38,13 +38,19 @@ python3 build/make_numbers.py --check # fail if the book is out of date
 
 \section{What the solver asserts}
 
-Two checks run inside the solver and fail the build if they stop being true. The
-first is that the four parts of a segment add up to the segment's mass --- the
+Four checks run inside the solver and fail the build if they stop being true.
+The first is that the four parts of a segment add up to the segment's mass --- the
 book prints \nSegCoilKg\ kg of coil, \nSegSpineKg\ kg of spine, \nSegRailKg\ kg of
-rail and \nSegBusKg\ kg of bus bar, and their sum is the \nSegMassT\ t in the bill
-of materials. The second is in \file{build/verify.py}: the number macros the pages
-print are compared against a fresh run of the solver, and a page that disagrees
-with the machine cannot be built.
+rail and \nSegBusKg\ kg of bus bar, and their sum is the \nSegMassT\ t in KIT 10's
+bill of materials. The second is that the five parts of a bucket add up to
+\nBucketKg\ kg, and the third that the five parts of a satellite add up to
+\nPayloadKg\ kg; each kit's bill of materials is a sum the solver will not let
+disagree with itself. The fourth is that the bucket count follows from the
+cadence: \nBucketsInService\ buckets in service is what one bucket's trip of
+\nCadenceUsed\ s divided by a shot every \nCadence\ s requires, and the solver
+refuses a fleet one bucket short. The last check is in \file{build/verify.py}:
+the number macros the pages print are compared against a fresh run of the solver,
+and a page that disagrees with the machine cannot be built.
 
 That is the whole discipline of the book in one sentence: the prose is allowed to
 argue, and the numbers are not allowed to drift.

@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an exploded view of lunar site survey equipment arranged along a diagonal line — a tripod-mounted optical survey instrument, three machined steel datum pins, a datum marker stake with a reflector, a laser level in a case, and a small graded pad section with adjustable feet; soft studio lighting, specular highlights on metal, shallow depth of field, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit00-studio"
+    },
+    {
+      "prompt": "Photorealistic wide photograph of a lunar site at low sun: a surveyed straight corridor marked by a line of short datum stakes running to the horizon over grey regolith, a cleared flat landing pad with a compact lander standing on it, a distant field of solar panels, long sharp shadows and scattered pebbles, black airless sky, Earth small above the horizon, no dust clouds, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit00-site"
+    },
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an exploded view of a lunar satellite loader, parts floating along a diagonal line — a circular magazine rack with six satellite cells, a machined insertion arm with a gripper, a cradle alignment jig, a steel guide rail section, and a bucket carrier in a loading position; soft studio lighting, metallic highlights, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit30-studio"
+    },
+    {
+      "prompt": "Photorealistic photograph on the lunar surface at low sun: the start of a long steel launch track with a vertical magazine rack of compact satellites standing beside it, a short insertion arm reaching toward a copper-clad carrier bucket sitting on the rails, a solar array field in the background, grey regolith and sharp long shadows, black airless sky, Earth above the horizon, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit30-loader"
+    },
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an exploded view of a power conditioning kit, parts float along a diagonal line — a rectangular solar panel with visible cells, a cylindrical capacitor bank module with bus bars, a large pulse transformer with copper windings, a solid-state switch assembly with heat sink, and a radiator panel with heat pipes; soft studio lighting, sharp metal highlights, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit40-studio"
+    },
+    {
+      "prompt": "Photorealistic wide photograph of a lunar power field at low sun: long rows of dark solar panels on posts beside a field of bright radiator panels, a compact electrical substation with a capacitor bank and transformer in the foreground, cabling running to a distant long launch track, grey regolith with long shadows, black airless sky, Earth small and high, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit40-power"
+    },
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an exploded view of a control kit, parts floating along a diagonal line — an equipment cabinet with open racks, a timing unit with connectors, a bundle of fibre-optic cables, a sensor head on a bracket, and a small interlock relay module; soft studio lighting, matte and metal surfaces, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit50-studio"
+    },
+    {
+      "prompt": "Photorealistic photograph on the lunar surface: a small equipment shelter with an open door showing instrument racks inside, short antenna masts on its roof, a thick cable run from the shelter across grey regolith toward a long launch track in the distance, low sun, sharp long shadows, black airless sky, Earth above the horizon, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit50-control"
+    }
+  ]
+}

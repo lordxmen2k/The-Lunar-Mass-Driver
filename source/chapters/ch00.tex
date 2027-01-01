@@ -1,0 +1,130 @@
+% =====================================================================
+%  Chapter 2 — KIT 00, the site
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit00-site.jpg}{Plate 2.1 --- the site set out}{The corridor marked by datum pins running to the horizon, a landing pad cleared in the regolith, and the array field beyond. Nothing here is built; it is measured. An impression, not a scale drawing.}
+
+\chapter{KIT 00 --- The Site}
+
+\dek{Where the machine stands: a \nCorridorKm\ km corridor, \nSiteHa\ ha of ground and \nMarkers\ datum markers --- and the survey tolerance every later kit is measured against.}
+
+\begin{kitfacts}
+\kfact{\nCorridorKm\ km}{corridor}\hfill
+\kfact{\nSiteHa\ ha}{site}\hfill
+\kfact{\nMarkers}{datum markers}\hfill
+\kfact{\nSurveyDays}{survey days}
+\end{kitfacts}
+
+\section{What this kit is}
+
+KIT 00 is the only kit that does not build a thing. It measures a piece of ground and leaves it alone: a cleared corridor \nCorridorKm\ km long and \nSiteWidth\ m wide, \nPads\ landing pads of \nPadSize\ m square, the array field of \nSolarHa\ ha, and one datum line that every joint in the track will be set out from. In area that is \nCorridorHa\ ha of corridor, \nPadsHa\ ha of pads and \nSolarHa\ ha of array: \nSiteHa\ ha of the Moon, surveyed.
+
+The corridor is \nCorridorM\ m long because that is what the machine needs: \nTrackM\ m of accelerator and \nCatchM\ m of catch, end to end on one line, because the bucket is stopped in the continuation of the track it was launched from. Nothing else is allowed in it. The corridor has to be straight for its whole length, and the straightness is not a surveyor's nicety: KIT 10's tolerance is one millimetre at each joint, and one millimetre at a joint is meaningless unless the line it is measured against is better than that.
+
+Two constraints on the site are not about area at all. The first is that the payload leaves the far end at \nExitV\ m/s along the axis, so the ground beyond the end of the catch track is a clear fan in perpetuity. The second is dust. On the Moon a landing blows regolith out ballistically, not as a cloud but as a spray of grit with no air to slow it, so the pads sit off the corridor at the end away from the throw, and nothing on the site is placed between a pad and the track.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Everything KIT 00 flies in: \nSiteKitKg~kg in all, which is \nSiteKitKg\ kg of hardware to survey \nSiteHa\ ha. The site itself --- the ground, the grading, the pads --- is not manufactured. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom00}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.26in} P{0.50in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{00-01} & Survey station: tripod, optical instrument, solar-charged & \nStations & \nStationKg~kg & Measures and holds a station on the site grid & \prov{ASSUMED} \\
+\addlinespace
+\pn{00-02} & Datum marker pin, steel, with reflector & \nMarkers & \nMarkerKg~kg & One every \nMarkerEvery\ segments: the line the joints are set to & \prov{ASSUMED} \\
+\addlinespace
+\pn{00-03} & Laser alignment unit & \nLaserUnits & \nLaserKg~kg & Shoots the line down the corridor; the datum for the pins & \prov{ASSUMED} \\
+\addlinespace
+\pn{00-04} & Origin datum plate & 1 & \nPlateKg~kg & The point \nCorridorM\ m of line starts from & \prov{ASSUMED} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The survey}
+
+\begin{plate}{../figures/plates/kit00-studio.jpg}{Plate 2.2 --- the survey kit}{The four parts on the bench: survey station, datum pins, laser alignment unit, origin plate. The pad rings and the ground are the site's, not the kit's.}
+
+\end{plate}
+
+\begin{step}{01}{Clear the corridor}{the site plan, a regolith rake, a boulder pusher, \pn{00-03} $\times$ 1}
+Walk the \nCorridorKm\ km corridor and take out what the machine cannot sit on: boulders above the foot size, any slope the feet cannot take, and the scars of earlier landings. Grade the two ends only --- at the loader and at the catch end, where the segments are set first and the tolerance is tightest. Leave the middle as it lies; a graded strip in regolith is a soft strip, and the track sits on feet, not on fill.
+
+\end{step}
+
+\begin{step}{02}{Set the origin plate}{\pn{00-04} $\times$ 1, a levelling tripod, a datum record}
+Set the origin plate at the loader end and level it. This is the one point in the whole site that never moves: the centre line of the corridor, the height datum, and the chainage all read from it. Photograph it, record its position and height, and mark it as the reference for every later measurement.
+
+\end{step}
+
+\begin{step}{03}{Run the line}{\pn{00-03} $\times$ 2, the rebars, the sight targets}
+Set the laser alignment unit on the origin and shoot the line down the corridor as far as the beam holds --- a few kilometres at most, which is why there are two units and \nStations\ stations to relay it. The line is not the track; it is the reference the pins are set to, and it closes at the far end or the site is re-shot.
+
+\end{step}
+
+\begin{step}{04}{Set the datum pins}{\pn{00-02} $\times$ \nMarkers, a hammer, the alignment target, the record}
+Drive a pin every \nMarkerEvery\ segments --- 144 metres on this segment length --- along the corridor, alternating sides so that a lifted pin never leaves the line without a witness. Fix the pin, sight it, and record its position across the line and its height. \nMarkers\ pins and a chainage record are what KIT 10 will accept its joints against.
+
+\end{step}
+
+\begin{step}{05}{Prepare the landing pads}{\nPads\ pad positions, \nPadSize\ m square, the compacted surface}
+Set out the \nPads\ pads of \nPadSize\ m square, off the corridor and clear of the throw. Remove the loose fraction, level the surface to the pad tolerance, and leave the surface compacted by its own weight. No foundations: a pad is a place to land, not a structure.
+
+\end{step}
+
+\begin{step}{06}{Accept the survey}{the closure check, the datum error budget, the record}
+Close the survey: run the line back to the origin and compare. Then write the datum error budget that the rest of the machine inherits --- KIT 10's one millimetre at a joint is only meaningful if this kit's line is an order of magnitude better, and the record has to say so in a number. Sign the site, and hand the origin plate to KIT 10.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The site, at the baseline. Area and hardware follow from the tracks and the array; the survey hours assume 20 minutes a marker for two people. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff00}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Corridor & \nCorridorKm\ km & \nTrackKm\ km of accelerator plus \nCatchKm\ km of catch \\
+Corridor width & \nSiteWidth\ m & enough for the track, the feet and one walkway \\
+Corridor area & \nCorridorHa\ ha & \nCorridorM\ m $\times$ \nSiteWidth\ m \\
+Landing pads & \nPadsHa\ ha & \nPads\ pads of \nPadSize\ m square \\
+Array field & \nSolarHa\ ha & \nSolarArea\ m$^2$ at \nSolarKw\ kW/m$^2$ \\
+Site total & \nSiteHa\ ha & corridor, pads and array together \\
+Datum pins & \nMarkers & one per \nMarkerEvery\ segments, plus the two end stations \\
+Hardware to fly & \nSiteKitKg\ kg & \nMarkers\ pins, \nStations\ stations, \nLaserUnits\ alignment units, the origin plate \\
+Survey time & \nSurveyHours\ h & \nSurveyDays\ days for two people at \nWorkday\ h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The site is \nSiteHa\ ha and \nSiteKitKg\ kg. Those two numbers are the whole point of the kit: a launcher of this size is a survey problem of a few hundred hectares and a box of steel that two people can carry, and if the survey is wrong everything downstream is a 14.7 km precision machine built on a bad line. \nSurveyDays\ days of two people's time feels small next to KIT 10's \nBenchDays\ days of bench work, and it is --- but it is the first \nSurveyDays\ days, and a joint that is half a millimetre out because a pin was never levelled is a fault that no later kit can undo.
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Ground: \nCorridorHa\ ha of cleared corridor, \nPadsHa\ ha of pads, \nSolarHa\ ha of array field.
+\item Hardware: \nSiteKitKg\ kg --- \nMarkers\ datum pins, \nStations\ stations, \nLaserUnits\ alignment units, one origin plate.
+\item Labour: \nSurveyHours\ crew-hours, \nSurveyDays\ six-hour days for two people.
+\item Instrument: one laser alignment line, closed at the far end, and a written datum error budget.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item The origin plate is set, levelled and recorded; its position and height are the site datum.
+\item The corridor is clear of boulders, slopes and landing scars, and the two ends are graded.
+\item \nMarkers\ datum pins are set on the line, each with its cross-line position and height recorded.
+\item The line closes: the survey run back to the origin agrees with the datum budget KIT 10 inherits.
+\item The \nPads\ pads are set off the corridor, clear of the throw, and levelled.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+The survey tolerance itself --- the one millimetre at a joint that KIT 10 defers to --- is this kit's to argue and KIT 10's to hold. The array field is sited here and sized in KIT 40; the return leg the bucket uses is in KIT 30 and crosses this corridor, which is why the corridor is a clear width rather than a line. What is settled here is only this: \nSiteHa\ ha, \nMarkers\ pins, one origin, and a survey that closes.

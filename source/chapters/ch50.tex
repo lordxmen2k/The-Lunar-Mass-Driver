@@ -1,0 +1,141 @@
+% =====================================================================
+%  Chapter 7 — KIT 50, the control
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit50-control.jpg}{Plate 7.1 --- the control shelter}{The instrument racks, the antenna posts and the cable run to the track. An impression, not a scale drawing.}
+
+\chapter{KIT 50 --- The Control}
+
+\dek{One coil every \nCoilPeriodMs\ ms, \nCoilSwitchesYr\ switchings a year, and the interlock that lets the satellite go before the catch field rises.}
+
+\begin{kitfacts}
+\kfact{\nCoilPeriodMs\ ms}{per coil}\hfill
+\kfact{\nSwitchRate}{coils a second}\hfill
+\kfact{\nCoilSwitchesBn\ bn}{switchings a year}\hfill
+\kfact{\nControlT\ t}{kit mass}
+\end{kitfacts}
+
+\section{What this kit is}
+
+KIT 50 is the smallest kit in the machine --- \nControlT\ t, five kinds of part --- and it is the one that decides what the machine does. Two things live in it: the timing that switches \nCoils\ coils in \nTimeS\ s, and the interlocks that decide whether a shot may proceed at all.
+
+The timing is fast in a way that is easy to state and hard to build. A bucket at \nExitV\ m/s passes one coil every \nCoilPeriodMs\ milliseconds, so the firing system has to switch \nSwitchRate\ coils a second, each at the right instant, for \nTimeS\ s. The pulse units of KIT 40 are the muscle; the timing unit is what turns them into a travelling field. A timing error of a millisecond is a bucket pulled forward by one coil while the next is still pushing: at \nSwitchRate\ per second, a millisecond is two and a half coils.
+
+Over a year that is \nCoilSwitchesYr\ switchings, and every one of them has a record. The control kit is also the shot log: which satellite, which bucket, which coils fired, how much energy the catch recovered, and what the array delivered. A machine that throws \nShotsYr\ satellites a year cannot be audited by a person; its log is the audit.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The control kit: \nControlT~t. The three cabinets hold the master timing, the interlocks and the log; the leads, sensor heads and fibre follow the pulse units and the segments. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom50}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.30in} P{0.46in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{50-01} & Control cabinet: timing, interlock, logging & \nControlCabinets & 0.30~t & Master clock, the shot decision, the record & \prov{ASSUMED} \\
+\addlinespace
+\pn{50-02} & Timing lead & \nTimingLeads & 4~kg & One per pulse unit: the firing instant & \prov{ASSUMED} \\
+\addlinespace
+\pn{50-03} & Sensor head: rail, bore, shoe contact & \nSensors & 3~kg & One per pulse unit: was the bucket where the schedule thought & \prov{ASSUMED} \\
+\addlinespace
+\pn{50-04} & Fibre harness & \nSegTotal & 2~kg & One per segment, immune to the pulse & \prov{ASSUMED} \\
+\addlinespace
+\pn{50-05} & Console & 1 & 0.2~t & The operator's desk --- and, at night, the network's & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{Control kit}} & \thd{\nControlT~t} & \thd{the smallest kit, and the shot decision} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The control}
+
+\begin{plate}{../figures/plates/kit50-studio.jpg}{Plate 7.2 --- the control kit, exploded}{Cabinet, timing unit, harness, sensor head and interlock relay: the parts that decide.}
+
+\end{plate}
+
+\begin{step}{01}{Set the cabinets}{the shelter, \pn{50-01} $\times$ \nControlCabinets, an earth stud}
+Stand the three cabinets in the shelter KIT 70 sets up, on the anti-vibration mounts, with the log cabinet nearest the console. Earth the rack to a single stud and bond it to the site's ground reference; a floating earth on a launcher that switches \nCoilSwitchesYr\ times a year is a noise source with an antenna attached.
+
+\end{step}
+
+\begin{step}{02}{Run the fibre}{the harness \pn{50-04}, one per segment, the gland kits}
+Run the fibre harness along the track beside the power bus but on the opposite side: the bus carries \nPtermMW\ MW pulses, and the fibre is there precisely because a copper signal on the same tray would hear them. One run per segment, looped at every joint, glanded at every pulse unit.
+
+\end{step}
+
+\begin{step}{03}{Lead the timing}{\pn{50-02} $\times$ \nTimingLeads, the pulse units}
+Lead one timing cable from the timing cabinet to each pulse unit, \nTimingLeads\ in all, and measure the round-trip delay of every one. The delays are not all equal, and the difference is the calibration. A timing unit that fires every pulse unit at the same instant builds a field that does not travel; a calibrated one builds a field that arrives with the bucket.
+
+\end{step}
+
+\begin{step}{04}{Fit the sensors}{\pn{50-03} $\times$ \nSensors, the rail and the bore}
+Fit one sensor head at each pulse unit, aimed at the bore and the guide rail, and one contact pair at the shoe line. These are the only eyes the machine has: they say whether the bucket was where the schedule assumed, and a shot whose sensor record is empty is a shot that should not have happened.
+
+\end{step}
+
+\begin{step}{05}{Write the interlock chain}{the release circuit, the catch circuit, the proven delays}
+Write the chain that forbids a shot: the satellite is clamped and the cradle closed; the release has completed; the payload is ahead of the bucket; and only then does the catch field rise --- inside \nCatchClearS\ s, which is how long the bucket takes to cross the \nCatchKm\ km catch track at \nExitV\ m/s. A catch that rises before the release brakes a satellite at \nCatchG\ g; a catch that rises too late has lost the bucket.
+
+\end{step}
+
+\begin{step}{06}{Prove the interlock}{the bench rig, a bucket, a dummy payload, a fault box}
+Prove every branch of the chain on a bench rig, including the branches that should never fire. Force each fault --- a clamp that is open, a release that is late, a sensor that is dark --- and confirm that the machine refuses. The proof is a record of the faults refused, not of the shots allowed.
+
+\end{step}
+
+\begin{step}{07}{Log a shot}{a test shot, the log, the energy recovered}
+Take one test shot at reduced energy and follow the record from the release signal to the catch recovery: \nCoils\ coil events, \nSensors\ sensor readings, one energy figure. Compare the pulse shape against the reference trace that KIT 10 recorded on the bench; a shot whose trace does not match is a bucket that was dragged.
+
+\end{step}
+
+\begin{step}{08}{Accept the control}{the calibration sheet, the interlock record, the trace}
+Accept when the timing is calibrated to the travel of the field, the interlock has refused every fault, and the log holds one shot that matches the reference. Then fix the clock to the site's time base and never re-zero it mid-season: the log is only an audit if the clock is the same clock.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The control kit at the baseline. The coil period and the switching rate follow from the coil pitch and the exit speed. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff50}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Coil period & \nCoilPeriodMs\ ms & \nCoilPitch\ m at \nExitV\ m/s \\
+Switchings a second & \nSwitchRate & one per coil period \\
+Coils a shot & \nCoils & \nTrackKm\ km at \nCoilPitch\ m pitch \\
+Switchings a year & \nCoilSwitchesYr & \nCoils\ coils at \nShotsYr\ shots \\
+Catch window & \nCatchClearS\ s & \nCatchKm\ km at \nExitV\ m/s \\
+Shots a day & \nShotsDay & \nCadence\ s cadence, all day \\
+Release before catch & \nCatchG\ g & the satellite must be gone before the catch rises \\
+Kit mass & \nControlT\ t & cabinets, leads, sensors, harness, console \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Mass: \nControlT\ t --- three cabinets, \nTimingLeads\ timing leads, \nSensors\ sensor heads, \nSegTotal\ fibre runs, one console.
+\item Timing: one switching every \nCoilPeriodMs\ ms, \nCoilSwitchesYr\ a year, calibrated per pulse unit.
+\item Proof: every fault refused, on a bench, in writing.
+\item Record: one log entry a shot, \nShotsDay\ a day, linked to satellite, bucket and energy.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item Every timing lead is calibrated to the field's travel, not to the cabinet.
+\item The interlock chain refuses every fault: open clamp, late release, dark sensor.
+\item The catch window is inside \nCatchClearS\ s, and the release is provably complete before it.
+\item Each sensor head is aimed and reading; a dark head is a shot that cannot be allowed.
+\item The clock is fixed to the site's time base and the log matches a reference trace.
+\end{enumerate}
+
+\section{What this kit does not settle}
+
+The catch window is the one interlock that has no margin built in: it is set by physics (\nCatchClearS\ s) and not by assumption, so it is the constraint KIT 40's catch switch and KIT 80's operating rules both inherit. What belongs here is the decision: the shot goes or it does not, and it is recorded. Everything else in the machine is a part; this is the kit that says no.
