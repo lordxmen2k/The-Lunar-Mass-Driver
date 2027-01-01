@@ -6,18 +6,21 @@ The reference machine is ST-1: a lunar-surface electromagnetic launcher that
 throws a 200 kg satellite at 2,400 m/s from a 14.7 km track at 20 g, one shot
 every 90 seconds. This repository holds the book that builds it.
 
-This edition prints one kit — **KIT 10, the track** — as a sample of the form:
-bill of materials, exploded plate, numbered steps, and what assembly on the Moon
-actually takes (1,714 segments, 1,712 joints, 41,088 bolts, 286 bench days with
-one crew).
+DOI: [10.5281/zenodo.25872271](https://doi.org/10.5281/zenodo.25872271)
 
 ## What is in the book
 
+This edition prints the kits in order; KIT 10 and KIT 20 are written out in full.
+
 | Chapter | Contents |
 | --- | --- |
-| 1 | The machine: ST-1's baseline, what the Moon supplies, the acceleration trade, the eight kits, provenance |
-| 2 | KIT 10 — The Track: the bill of materials, the 12 m segment, eight build steps, the assembly take-off, acceptance |
+| 1 | The machine: ST-1's baseline, what the Moon supplies, the acceleration trade, the nine kits, provenance |
+| 2 | KIT 10 — The Track: 1,714 segments of 1.44 t, 41,088 bolts, 286 bench days with one crew, and the bench that is the bottleneck |
+| 3 | KIT 20 — The Bucket: five parts summing to 400 kg, the 50 g catch, 117 shoe sets a year, 497 TJ a year in and 283 TJ back |
 | A | The baseline solver: its inputs, its run, and what it asserts |
+
+The remaining kits (00 site, 30 loader, 40 power, 50 control, 60 payload,
+70 assembly, 80 operations) follow the same six-part pattern.
 
 ## Every number comes from the solver
 
@@ -46,15 +49,16 @@ Requires XeLaTeX with the fonts in `fonts/`, `pdfinfo`, `pdffonts`,
 The gate in `build/verify.py` is applied to the finished PDF: no LaTeX
 errors, no overfull boxes, fonts embedded, trim size, the colophon's page count,
 the printed numbers against a fresh solver run, every part number present, the
-plates at full resolution, no blank pages, and the outline matching the contents.
+DOI, the plates at full resolution, no blank pages, and the outline matching the
+contents.
 
 ## Layout
 
 ```
 design/baseline.py      the solver; the single source of every printed number
-design/plates.json      the prompts the plates were generated from
+design/plates*.json     the prompts the plates were generated from
 figures/plates/         the plates, 5024 x 3360
-source/                 preamble, identity, chapters, appendix
+source/                 preamble, identity, kit chapters, appendix
 build/                  make_numbers.py, count_words.py, set_pages.py, verify.py
 output/                 the built PDF
 ```
