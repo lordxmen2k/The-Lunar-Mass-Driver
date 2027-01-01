@@ -5,7 +5,7 @@ set +e
 cd "$(dirname "$0")"
 SRC=source
 OUT=output
-NAME=The-Lunar-Mass-Driver-KIT10-sample
+NAME=The-Lunar-Mass-Driver
 mkdir -p "$OUT"
 . build/fonts_env.sh
 
