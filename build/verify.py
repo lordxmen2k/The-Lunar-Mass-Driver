@@ -135,6 +135,13 @@ for pat in (r"\\begin\{", r"\\end\{", r"PLACEHOLDER", r"TODO", r"\\item",
 check("no stray control sequences or placeholder text", not strays,
       ", ".join(strays))
 
+# ---- the DOI is the one the identity file carries -----------------------
+ident = (SRC / "identity.tex").read_text(encoding="utf-8")
+m = re.search(r"\\newcommand\{\\bookDOI\}\{([^}]*)\}", ident)
+doi = m.group(1).strip() if m else ""
+check("the DOI is set and printed", bool(doi) and doi in text.replace("\n", ""),
+      ("identity has %r" % doi) if doi else "no bookDOI in identity.tex")
+
 # ---- the plates are present at full resolution -------------------------
 plates_used = sorted(set(re.findall(r"plates/([A-Za-z0-9_\-]+\.jpg)",
                                     (SRC / "chapters" / "ch02.tex").read_text(
