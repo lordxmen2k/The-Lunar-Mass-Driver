@@ -1,0 +1,159 @@
+% =====================================================================
+%  Chapter 3 — KIT 20, the bucket and the catch
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit20-release.jpg}{Plate 3.1 --- the release}{The satellite clear of the track, the carrier at the mouth of the catch track behind it. There is no motor on the payload and no exhaust: everything it has, the machine gave it in \nTimeS\ s. An impression, not a scale drawing.}
+
+\chapter{KIT 20 --- The Bucket}
+
+\dek{The only part that moves: \nBucketKg\ kg of frame, armature, shoes, cradle and release, thrown at \nExitV\ m/s and stopped at \nCatchG\ g. Two thirds of the energy of every shot is inside it.}
+
+\begin{kitfacts}
+\kfact{\nBucketKg\ kg}{bucket, \nPayloadKg\ kg payload}\hfill
+\kfact{\nCatchG\ g}{stop rate}\hfill
+\kfact{\nRecovPct\ \%}{energy recovered}\hfill
+\kfact{\nCatchPeakMW\ MW}{peak into the bank}
+\end{kitfacts}
+
+\section{What this kit is}
+
+The bucket is the only thing that moves. It is \nBucketKg\ kg carrying a \nPayloadKg\ kg satellite, a mass ratio of two to one: two kilograms of carrier for every kilogram of payload. It takes the push of \nCoils\ coil units, holds the satellite through the last metre, releases it at the top of the track, and is then stopped at \nCatchG\ g in the catch track.
+
+The energy bookkeeping is what makes the bucket the centre of the design. A shot carries \nKineticGJ\ GJ of kinetic energy. \nPayloadShare\ per cent of it is the satellite (\nEnergyPayloadGJ\ GJ); \nBucketShare\ per cent is the bucket (\nBucketGJ\ GJ). The larger share is the part that comes back, and \nRecovPct\ per cent of \nBucketGJ\ GJ is \nRecovGJ\ GJ returned to the bank by the catch: \nRecovShare\ per cent of the shot's kinetic energy, recovered after the payload has gone. The bucket is not a container. It is a flywheel that happens to hold a satellite.
+
+The catch is the other half of this kit. Decelerating at \nCatchG\ g (\nCatchAccel\ m/s$^2$) stops the bucket in \nCatchTime\ s over \nCatchKm\ km, and the peak power going back into the bank is \nCatchPeakMW\ MW. Not all of it gets there: \nCatchLossGJ\ GJ per shot is lost in the catch coils and their bus, which at a \nCadence\ s cadence is \nCatchLossMW\ MW of heat to reject for as long as the machine runs. That number is the reason the catch track is a thermal design and not just a brake, and it is why KIT 40 and this kit share a radiator.
+
+Over a year the arithmetic is stark. The array has to supply \nArrayTJ\ TJ (\nArrayGWh\ GWh); the catch returns \nRecovTJ\ TJ. And the split of the \nDriveGJ\ GJ taken from the bank at each shot is worth reading twice: \nPayloadInputShare\ per cent goes up with the satellite, \nDriveLossShare\ per cent is lost in the drive and the pulse network, and \nCatchLossShare\ per cent is lost in the catch --- and the \nRecovPct\ per cent the catch recovers comes back to the bank for the next shot.
+
+The catch track itself is not in this kit's bill of materials, and that is deliberate. It is \nSegCatch\ of KIT 10's segments --- \nCatchMassT\ t of the \nTrackMassT\ t already flown in --- built from the same part numbers, with the bus bar's switch set to rectify instead of to fire. KIT 20 builds the thing that stops.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{One bucket: five parts, \nBucketKg~kg, \nBucketWeightN\ N under lunar gravity. The catch track is \nSegCatch\ KIT 10 segments and is not repeated here. Masses from \texttt{design/baseline.py}. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom20}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.26in} P{0.50in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{20-01} & Carrier frame, aluminium alloy & 1 & \nBucketFrame~kg & Carries the other four parts; the datum the armature gap is set from & \prov{ASSUMED} \\
+\addlinespace
+\pn{20-02} & Armature plates, copper on a laminated backing & 2 & \nBucketArm~kg & The conductor the coils push against; the working surface of the bucket & \prov{ASSUMED} \\
+\addlinespace
+\pn{20-03} & Guide shoes, ceramic & 4 & \nBucketShoe~kg & The only contact the bucket makes with the track, and the part that wears & \prov{ASSUMED} \\
+\addlinespace
+\pn{20-04} & Cradle, clamps, separation face & 1 & \nBucketCradle~kg & Seats the \nPayloadKg~kg satellite on the axis and lets it go straight & \prov{ASSUMED} \\
+\addlinespace
+\pn{20-05} & Release: pin, spring, trigger & 1 & \nBucketRel~kg & Holds the cradle closed; opens at the top of the track & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{One bucket}} & \thd{\nBucketKg~t} & \thd{\nBucketWeightN~N on the Moon} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two of the five parts are wear items and two are precision items. The shoes wear every shot; the armature plates and the frame set a gap that must not change by half a millimetre, because that gap is the efficiency of the machine. A bucket is therefore not a thing you build once and forget: it is a thing you build, log, and rebuild.
+
+\section{The bucket}
+
+\begin{plate}{../figures/plates/kit20-studio.jpg}{Plate 3.2 --- one bucket, exploded}{In order along the line: the carrier frame, the copper armature plates, the cradle, the release pin, and the satellite they hold. The plate is the order of assembly below.}
+
+\end{plate}
+
+\begin{step}{01}{Bench the frame}{\pn{20-01} $\times$ 1, a surface plate, a dial gauge}
+Set the frame on the surface plate and check it for straightness along its full length before any other part goes on. The armature gap is measured from this frame: a frame with a bow in it produces a bucket that is efficient at one end of the track and late at the other. Record the serial number and the straightness reading on the bucket's log sheet.
+
+\end{step}
+
+\begin{step}{02}{Hang the armature plates}{\pn{20-02} $\times$ 2, shims, feeler gauges, flatness gauge}
+Bolt the two plates onto their pads with the copper face out, and set the gap to the coil face at each of the four corners with a feeler and shims. The four readings must agree within half a millimetre after shimming; if they cannot be brought together, the frame is out and the frame goes back. Then check the plate faces for flatness: a plate with a high spot is a local heating event at \nExitV\ m/s.
+
+\end{step}
+
+\begin{step}{03}{Fit the guide shoes}{\pn{20-03} $\times$ 4, gauge blocks, torque driver}
+Bolt the four ceramic shoes into their pockets and set the clearance to the rail with the gauge blocks, one measurement at each shoe. The shoes are the only contact the bucket makes with the track, so they set the bucket's attitude in the bore: three good shoes and one long shoe is a bucket that yaws. Torque to the recorded figure and mark the shoes with their positions.
+
+\end{step}
+
+\begin{step}{04}{Fit the cradle}{\pn{20-04} $\times$ 1, the satellite mass mock-up, balance stand}
+Bolt the cradle to the frame and check that its seat is square to the armature faces. Seat the \nPayloadKg\ kg mass mock-up, close the clamps and put the assembly on the balance stand: the mass must sit on the bucket's axis. A satellite that sits off the axis is a side load on the shoes for \nTrackKm\ km, and the shoes are the softest part of the design.
+
+\end{step}
+
+\begin{step}{05}{Fit the release}{\pn{20-05} $\times$ 1, dry-cycle rig, trigger tester}
+Fit the pin, the spring and the trigger, and cycle the release twenty times on the bench with the mock-up in place, recording the force each time. The release must be complete well before the catch field rises --- that ordering is a KIT 50 interlock, and this step is where the evidence for it comes from. A release that sticks on the bench will stick at \nCatchG\ g.
+
+\end{step}
+
+\begin{step}{06}{Weigh, balance, and record}{platform scale, balance stand, the log sheet}
+Weigh the finished bucket and compare with the \nBucketKg\ kg the baseline assumes; record the difference rather than correcting it by removing material. Record the centre of mass of the empty bucket and of the bucket with the mock-up. Every bucket gets a serial number, a mass, a gap sheet and a release sheet: the log is what makes the catch analysis possible after a hundred shots.
+
+\end{step}
+
+\begin{step}{07}{Load the satellite at the loader}{\pn{20-04} clamps, the satellite, a tether}
+At the loader the satellite is seated in the cradle, clamped at the recorded torque, and the release is armed. The flush and clamp sequence is written here and executed at the loader: \textbf{the shoes and the armature are inspected at this point after every catch}, before a new satellite is allowed anywhere near the bucket.
+
+\end{step}
+
+\begin{step}{08}{Catch, inspect, repeat}{\pn{20-03} replacement shoes, the shot log}
+The bucket stops at \nCatchG\ g in \nCatchTime\ s. Then it is inspected on the line: shoes for wear and chipping, armature plates for discolouration, frame for cracks at the shoe pockets, cradle for witness marks. Shoes are replaced on a count, not on an opinion: at \nShoeLife\ shots a set, the machine consumes \nShoeSetsYr\ sets a year, and that number is a resupply item, not a surprise.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The bucket and its catch, at the baseline. Carrying the three buckets is an assumption (\nBucketsInService\ in service); the counts follow from it and from the shot rate. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff20}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+One bucket & \nBucketKg\ kg & \nBucketWeightN\ N on the Moon; two people and a cradle \\
+Buckets in service & \nBucketsInService & \nBucketSetT\ t in all, less than one segment \\
+Cycle per bucket & \nBucketCycle\ s & \nTimeS\ s accelerating plus \nCatchTime\ s stopping \\
+Turnaround available & \nTurnaroundS\ s & \nBucketsInService\ buckets at a \nCadence\ s cadence \\
+Shoe sets a year & \nShoeSetsYr & at \nShoeLife\ shots a set; the only consumable \\
+Energy returned a year & \nRecovTJ\ TJ & \nRecovGWh\ GWh, \nRecovShare\ per cent of the shot \\
+Heat to reject & \nCatchLossMW\ MW & \nCatchLossGJ\ GJ a shot lost in the catch \\
+Payload clear of the catch & \nCatchClearS\ s & at \nExitV\ m/s the satellite crosses the \nCatchKm\ km catch track \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three things in that table decide the design. The first is the cycle: a bucket that accelerates for \nTimeS\ s and stops for \nCatchTime\ s is busy for \nBucketCycle\ s out of every \nCadence, so at this cadence a single bucket could serve \emph{if} it got back to the loader in time. Whether it does is the return leg, and the return leg is not in this kit: the baseline carries \nBucketsInService\ buckets and therefore \nTurnaroundS\ s of turnaround, and KIT 30 owns the answer.
+
+The second is the consumable. \nShoeSetsYr\ sets of shoes a year is the only part of this kit that is used up at rate; everything else is inspected and kept. A launcher that throws \nShotsYr\ shots a year has to be able to make and ship \nShoeSetsYr\ sets a year, or it stops for want of a part that weighs a few kilograms.
+
+The third is the heat. \nCatchLossMW\ MW is not a large number next to the \nPtermMW\ MW pulse, but it is a continuous one, and it arrives on a track that has no air to convect it away. The catch coils need a radiator, and the same radiator has to serve KIT 40's pulse equipment.
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Mass: \nBucketKg\ kg a bucket, \nBucketSetT\ t for the set, \nBucketWeightN\ N each on the Moon.
+\item Parts: five a bucket, of which one set of four ceramic shoes is a consumable at \nShoeSetsYr\ sets a year.
+\item Tests: a bench balance, twenty dry release cycles, and a dummy-payload shot before the first satellite.
+\item Tools: surface plate, dial gauge, feeler gauges, gauge blocks, torque driver, balance stand, platform scale, the log sheets.
+\item Energy: \nRecovGJ\ GJ returned a shot; \nCatchLossMW\ MW to reject while the machine runs.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+\begin{enumerate}\small
+\item The frame is straight, its serial number and straightness are recorded, and the armature gap agrees within half a millimetre at all four corners.
+\item The two armature plates are flat and free of burrs, and their faces are square to the axis.
+\item The four shoes are set to the rail, each clearance recorded, and the shoes are marked with their positions.
+\item The mass sits on the axis: the satellite's centre of mass is within the cradle tolerance with the clamps closed.
+\item The release has completed twenty dry cycles and one dummy shot, and its timing record shows it opens before the catch field rises.
+\item The catch switch's returned energy is logged per shot. Until a catch segment has been tested, \nRecovPct\ per cent is an assumption and is written as one.
+\end{enumerate}
+
+The dummy shot is the one item that is not optional and not cheap. A bucket that has never been down the track has never been at \nCatchG\ g; the first shot of any bucket should be a sand-filled mass of the satellite's mass and centre, because the cost of a satellite is the one part of this kit that cannot be inspected and reused.
+
+\section{What this kit does not settle}
+
+The \nRecovPct\ per cent recovery is this kit's own assumption and its own first test: a single catch segment, on a bench, with a bucket-sized test mass at a few hundred metres per second, is the measurement that replaces it. The catch track's rectifying switch and its thermal path belong to KIT 40; the bucket's return to the loader belongs to KIT 30; the \nPayloadKg\ kg satellite, its \nAccelG\ g structure and its clamp interface belong to KIT 60. What belongs here is the carrier: \nBucketKg\ kg, five parts, two of them wear items, and a gap that has to hold half a millimetre for \nShotsYr\ shots a year.
+
+The last thing this kit settles is the arithmetic of the whole machine. At \nRecovPct\ per cent recovery, the array has to supply \nArrayTJ\ TJ a year; with no recovery at all it would have to supply \nNoRecovRatio\ times as much, which is the difference between a \nSolarHa\ ha array and a field twice the size. The bucket is where the machine's efficiency is won or lost, and it is \nBucketKg\ kg of it.

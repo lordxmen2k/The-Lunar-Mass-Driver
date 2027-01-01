@@ -31,6 +31,14 @@ class Inputs:
     bucket_kg: float = 400.0           # carrier, recovered after separation [study]
     exit_v_ms: float = 2400.0          # lunar escape 2376 m/s + steering margin [study]
     accel_g: float = 20.0              # payload limit [assumed]
+    # --- bucket (KIT 20) ---------------------------------------------
+    bucket_frame_kg: float = 180.0     # carrier frame, aluminium alloy [assumed]
+    bucket_armature_kg: float = 120.0  # copper armature plates and backing [assumed]
+    bucket_shoe_kg: float = 40.0       # ceramic guide shoes, both sides [assumed]
+    bucket_cradle_kg: float = 40.0     # payload cradle, clamps, separation face [assumed]
+    bucket_release_kg: float = 20.0    # release pin, spring, trigger [assumed]
+    buckets_in_service: float = 3.0    # buckets built and cycling [assumed]
+    shoe_life_shots: float = 3000.0    # shots per set of ceramic shoes [assumed]
     # --- track -------------------------------------------------------
     coil_pitch_m: float = 1.0          # one coil unit per metre [assumed]
     coil_mass_kg: float = 90.0         # copper, iron, switch, casing per coil unit [assumed]
@@ -101,6 +109,15 @@ def solve(i: Inputs) -> dict:
     buffer = e_drive - e_shot_from_array
     recharge = buffer / p_avg
 
+    # bucket and catch
+    a_catch = i.catch_decel_g * G
+    t_catch = v / a_catch
+    e_catch_loss = (e_bucket - e_recovered)
+    p_catch_peak = e_bucket / t_catch
+    p_catch_loss = e_catch_loss / i.cadence_s
+    e_payload = 0.5 * i.payload_kg * v * v
+    recovered_yr = e_recovered * shots_per_year
+    array_yr = e_drive * shots_per_year
     # assembly: a bench pre-assembles the segment, a line team sets it in
     # place. The bench is the bottleneck, so it is the one that scales.
     segs = accel_segments + catch_segments
@@ -128,6 +145,24 @@ def solve(i: Inputs) -> dict:
         "energy_drive_GJ": e_drive / 1e9,
         "energy_drive_kWh": e_drive / 3.6e6,
         "energy_drive_MJ_per_kg_payload": e_drive / i.payload_kg / 1e6,
+        "energy_payload_GJ": e_payload / 1e9,
+        "payload_share_pct": 100.0 * e_payload / e_kin,
+        "bucket_share_pct": 100.0 * e_bucket / e_kin,
+        "recov_share_of_kinetic_pct": 100.0 * e_recovered / e_kin,
+        "catch_accel_m_s2": a_catch,
+        "catch_time_s": t_catch,
+        "catch_peak_MW": p_catch_peak / 1e6,
+        "catch_loss_GJ": e_catch_loss / 1e9,
+        "catch_loss_MW": p_catch_loss / 1e6,
+        "recovered_TJ_per_year": recovered_yr / 1e12,
+        "array_TJ_per_year": array_yr / 1e12,
+        "recovered_GWh_per_year": recovered_yr / 3.6e12,
+        "bucket_frame_kg": i.bucket_frame_kg,
+        "bucket_armature_kg": i.bucket_armature_kg,
+        "bucket_shoe_kg": i.bucket_shoe_kg,
+        "bucket_cradle_kg": i.bucket_cradle_kg,
+        "bucket_release_kg": i.bucket_release_kg,
+        "bucket_weight_N": i.bucket_kg * g_moon,
         "power_avg_MW": p_avg / 1e6,
         "power_peak_MW": p_peak / 1e6,
         "power_terminal_MW": p_terminal / 1e6,
@@ -153,6 +188,17 @@ def solve(i: Inputs) -> dict:
         "v_escape_m_s": v_esc,
         "v_inf_m_s": v_inf,
         "moon_g_m_s2": g_moon,
+        "bucket_cycle_s": t_accel + t_catch,
+        "catch_track_mass_t": (math.ceil(catch / i.segment_length_m)) * kg_per_m * i.segment_length_m / 1000.0,
+        "catch_clear_s": catch / v,
+        "turnaround_s": i.cadence_s * i.buckets_in_service,
+        "array_GWh_per_year": array_yr / 3.6e12,
+        "no_recovery_ratio": (e_kin / i.drive_efficiency) / e_drive,
+        "payload_input_share_pct": 100.0 * e_payload / e_drive,
+        "drive_loss_share_pct": 100.0 * e_drive * (1.0 - i.drive_efficiency) / e_drive,
+        "catch_loss_share_pct": 100.0 * e_catch_loss / e_drive,
+        "bucket_set_t": i.buckets_in_service * i.bucket_kg / 1000.0,
+        "shoe_sets_per_year": shots_per_year / i.shoe_life_shots,
         "earth_track_ratio": (i.earth_escape_v_ms / v) ** 2,
         "seg_weight_N": seg_mass * g_moon,
         "shots_per_day": 86400.0 / i.cadence_s,
@@ -215,6 +261,16 @@ def report(out: dict, rows: list) -> str:
     L.append("  mean power in shot  %10.2f MW" % out["power_peak_MW"])
     L.append("  power at release    %10.2f MW" % out["power_terminal_MW"])
     L.append("  solar array         %10.0f m2  (%.1f ha)" % (out["solar_m2"], out["solar_ha"]))
+    L.append("  catch track         %10.2f s at %.0f g, %.1f MW peak, %.1f MW lost" % (
+        out["catch_time_s"], out["inputs"]["catch_decel_g"], out["catch_peak_MW"], out["catch_loss_MW"]))
+    L.append("  energy split        %10.0f%% bucket, %.0f%% payload, %.0f%% recovered" % (
+        out["bucket_share_pct"], out["payload_share_pct"], out["recov_share_of_kinetic_pct"]))
+    L.append("  catch track mass    %10.0f t  (%d segments, in KIT 10)" % (
+        out["catch_track_mass_t"], out["segments_catch"]))
+    L.append("  payload clear       %10.2f s  (time to pass the catch track at %s m/s)" % (
+        out["catch_clear_s"], fmt(out["inputs"]["exit_v_ms"])))
+    L.append("  bucket cycle        %10.2f s  (%.2f s on track + %.2f s stopping)" % (
+        out["bucket_cycle_s"], out["time_s"], out["catch_time_s"]))
     L.append("  shot buffer         %10.3f GJ  (%.0f kWh, refilled in %.1f s)" % (
         out["buffer_GJ"], out["buffer_kWh"], out["recharge_s"]))
     L.append("  one lunar night     %10.1f TJ  (%.1f days at average power)" % (
@@ -230,6 +286,11 @@ def report(out: dict, rows: list) -> str:
         out["starship_flights"], fmt(out["inputs"]["starship_payload_t"]),
         out["segments_per_load"]))
     L.append("  mass payback        %10.2f days of full-rate running" % out["payback_days"])
+    L.append("  shoe sets per year  %10.0f  (at %.0f shots a set)" % (
+        out["shoe_sets_per_year"], out["inputs"]["shoe_life_shots"]))
+    L.append("  array per year      %10.1f TJ  (%.1f GWh); catch returns %.1f TJ" % (
+        out["array_TJ_per_year"], out["array_TJ_per_year"] / 3.6,
+        out["recovered_TJ_per_year"]))
     L.append("")
     L.append("one segment (KIT 10)")
     L.append("  coils               %10s x %s kg  = %s kg" % (
@@ -275,6 +336,10 @@ def main():
     # the segment parts must add up to the segment mass
     parts = out["seg_coil_kg"] + out["seg_spine_kg"] + out["seg_rail_kg"] + out["seg_bus_kg"]
     assert abs(parts - out["segment_mass_t"] * 1000.0) < 1e-6, "segment parts do not add up"
+    # and the five parts of the bucket must add up to the bucket
+    bucket_parts = sum(out[k] for k in ("bucket_frame_kg", "bucket_armature_kg", "bucket_shoe_kg",
+                                        "bucket_cradle_kg", "bucket_release_kg"))
+    assert abs(bucket_parts - out["inputs"]["bucket_kg"]) < 1e-6, "bucket parts do not add up"
     if "--json" in sys.argv:
         print(json.dumps(out, indent=2))
         return

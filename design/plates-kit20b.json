@@ -1,0 +1,10 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic photograph on the lunar surface at low sun: a compact satellite in free ballistic flight just above the open mouth of a long steel launch track, flying along the line of the track and away; no rocket motor, no exhaust plume, no flame, no smoke, no dust cloud; behind it at the mouth of the track sits a copper-clad carrier bucket on the rails; the track's repeating coil housings and copper windings recede to the horizon to the left; grey regolith with pebbles and sharp long shadows, black airless sky, Earth small in the upper sky; crisp engineering photograph, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit20-catch2"
+    }
+  ]
+}

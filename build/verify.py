@@ -120,11 +120,12 @@ check("the key figures are printed in the book", not missing,
       ("not found: " + ", ".join(missing)) if missing else "%d checked" % 14)
 
 # ---- the part numbers of the sample kit are all on the page -------------
-parts = ["10-01", "10-02", "10-03", "10-04", "10-05"]
+parts = ["10-01", "10-02", "10-03", "10-04", "10-05",
+         "20-01", "20-02", "20-03", "20-04", "20-05"]
 absent = [p for p in parts if p.replace("-", "\u2010") not in text
           and p not in text]
 check("every part number appears in the book", not absent,
-      ("missing: " + ", ".join(absent)) if absent else "5 parts")
+      ("missing: " + ", ".join(absent)) if absent else "%d parts" % len(parts))
 
 # ---- no stray control sequences, no placeholder text -------------------
 strays = []
@@ -143,9 +144,10 @@ check("the DOI is set and printed", bool(doi) and doi in text.replace("\n", ""),
       ("identity has %r" % doi) if doi else "no bookDOI in identity.tex")
 
 # ---- the plates are present at full resolution -------------------------
-plates_used = sorted(set(re.findall(r"plates/([A-Za-z0-9_\-]+\.jpg)",
-                                    (SRC / "chapters" / "ch02.tex").read_text(
-                                        encoding="utf-8"))))
+plates_used = sorted(set(re.findall(
+    r"plates/([A-Za-z0-9_\-]+\.jpg)",
+    "\n".join(p.read_text(encoding="utf-8")
+              for p in sorted((SRC / "chapters").glob("ch*.tex"))))))
 bad = []
 try:
     from PIL import Image

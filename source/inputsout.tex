@@ -7,6 +7,14 @@ class Inputs:
     bucket_kg: float = 400.0           # carrier, recovered after separation [study]
     exit_v_ms: float = 2400.0          # lunar escape 2376 m/s + steering margin [study]
     accel_g: float = 20.0              # payload limit [assumed]
+    # --- bucket (KIT 20) ---------------------------------------------
+    bucket_frame_kg: float = 180.0     # carrier frame, aluminium alloy [assumed]
+    bucket_armature_kg: float = 120.0  # copper armature plates and backing [assumed]
+    bucket_shoe_kg: float = 40.0       # ceramic guide shoes, both sides [assumed]
+    bucket_cradle_kg: float = 40.0     # payload cradle, clamps, separation face [assumed]
+    bucket_release_kg: float = 20.0    # release pin, spring, trigger [assumed]
+    buckets_in_service: float = 3.0    # buckets built and cycling [assumed]
+    shoe_life_shots: float = 3000.0    # shots per set of ceramic shoes [assumed]
     # --- track -------------------------------------------------------
     coil_pitch_m: float = 1.0          # one coil unit per metre [assumed]
     coil_mass_kg: float = 90.0         # copper, iron, switch, casing per coil unit [assumed]
