@@ -1,0 +1,50 @@
+% =====================================================================
+%  Appendix A — the baseline solver
+% =====================================================================
+\chapter{The Baseline Solver}
+
+Everything printed in this book that has a number in it comes from one file,
+\file{design/baseline.py}, and from one run of it. The file holds the machine's
+inputs in a single class --- each input labelled with its provenance --- derives
+every other figure from them, and prints the arithmetic rather than a verdict.
+
+The listing below is not a copy of the input table; it is the input table, read
+out of the file by \file{build/make_numbers.py} at build time. If the solver
+changes, this page changes with it.
+
+\input{inputsout.tex}
+
+The inputs are the levers. \nPayloadKg\ kg and \nExitV\ m/s set the energy;
+\nAccelG\ g sets the length of the track; \nCoilMass\ kg and \nStructKgM\ kg per
+metre set its mass; \nCadence\ s sets the power; and the assembly lines --- the
+bolts per joint, the bench hours, the line hours and the crew --- are the ones this
+book added to the conversation.
+
+\section{The run}
+
+\input{solverout.tex}
+
+The trade at the foot of the output is the same one printed as \tabref{tab:trade}
+in Chapter 1: four acceleration limits, everything else at the baseline. Run the
+solver yourself with:
+
+\begin{codeblock}
+cd The-Lunar-Mass-Driver
+python3 design/baseline.py            # the report above
+python3 design/baseline.py --json     # the same numbers, machine-readable
+python3 build/make_numbers.py         # regenerate the numbers the book prints
+python3 build/make_numbers.py --check # fail if the book is out of date
+\end{codeblock}
+
+\section{What the solver asserts}
+
+Two checks run inside the solver and fail the build if they stop being true. The
+first is that the four parts of a segment add up to the segment's mass --- the
+book prints \nSegCoilKg\ kg of coil, \nSegSpineKg\ kg of spine, \nSegRailKg\ kg of
+rail and \nSegBusKg\ kg of bus bar, and their sum is the \nSegMassT\ t in the bill
+of materials. The second is in \file{build/verify.py}: the number macros the pages
+print are compared against a fresh run of the solver, and a page that disagrees
+with the machine cannot be built.
+
+That is the whole discipline of the book in one sentence: the prose is allowed to
+argue, and the numbers are not allowed to drift.

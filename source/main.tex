@@ -1,0 +1,25 @@
+% =====================================================================
+%  The Lunar Mass Driver — A Kit-by-Kit Manual for a Satellite Thrower
+%  Gerald Enrique Nelson Mc Kenzie — Tico Internet LLC — 2027 First Edition
+%  Master file. Typeset with XeLaTeX.
+% =====================================================================
+\documentclass[11pt,twoside,openany]{book}
+
+\input{preamble}
+
+\begin{document}
+
+% Front matter: roman numerals beginning at i on the half-title.
+\pagestyle{plain}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{frontmatter}
+
+% Arabic numerals from the first chapter.
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{body}
+\input{backmatter}
+
+\end{document}

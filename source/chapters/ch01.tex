@@ -1,0 +1,105 @@
+% =====================================================================
+%  Chapter 1 — The Machine
+% =====================================================================
+\chapter{The Machine}
+
+\dek{A satellite thrower is a fixed machine that turns electricity into one reusable shot. This chapter fixes the reference machine, states what the Moon supplies, and shows where each number comes from.}
+
+\begin{kitfacts}
+\kfact{\nTrackKm\ km}{accelerator track}\hfill
+\kfact{\nCoils}{coil units}\hfill
+\kfact{\nDriveGJ\ GJ}{electricity per shot}\hfill
+\kfact{\nTonnage\ t}{payload a year}
+\end{kitfacts}
+
+\section{One shot, counted}
+
+A mass driver throws a payload with a travelling magnetic field. A line of coils is switched in sequence; the bucket in front of them is pulled forward by the coil it is leaving and let go by the coil it is entering. After \nTrackKm\ km of that, the bucket is moving at \nExitV\ m/s and the satellite is released. The bucket is stopped in a second, shorter track, its energy is recovered, and the machine is ready to fire again \nCadence\ s later. Nothing in that description is new: it was demonstrated on a bench at MIT in 1977 and studied by NASA in the same year. What has never been written down is the parts list.
+
+ST-1, the machine this book builds, is a satellite thrower. One shot lifts a \nPayloadKg\ kg satellite inside a \nBucketKg\ kg bucket at \nAccelG\ g, reaches \nExitV\ m/s in \nTimeS\ s, and is thrown from a track of \nTrackKm\ km made of \nCoils\ coil units at \nCoilPitch\ m pitch. The electrical input at the terminals is \nDriveGJ\ GJ --- \nDriveKWh\ kWh, or \nDriveMJkg\ MJ for every kilogram of satellite that leaves the top. At a cadence of one shot every \nCadence\ s the average demand is \nPavgMW\ MW, the demand averaged over the shot is \nPpeakMW\ MW, and the demand in the instant before release is \nPtermMW\ MW. \nShotsDay\ shots a day at that cadence is \nTonnage\ t a year.
+
+That pattern --- a modest energy delivered at an immodest power --- is the whole design problem. \nDriveGJ\ GJ is the heat in a truck's fuel tank. \nPtermMW\ MW is not: it has to arrive in the last seconds of a \nTimeS\ s pulse, on a body where sunlight is the only supply and there is no air to cool anything. Most of the mass of the machine is not there to make the pulse; it is there to make the pulse possible. The track is a clearance, the array is a buffer, the control system is a sequence, and the kits in this book are what each of those takes.
+
+\section{The Moon does the hard part}
+
+The escape speed at the lunar mean radius is \nEscape\ m/s. ST-1 fires at \nExitV\ m/s, which is \nVinf\ m/s past escape: the satellite does not merely orbit the Moon, it leaves it. Where it goes next is KIT 60's problem --- a 2,400 m/s throw from the surface puts a satellite on an Earth-bound arc, and arriving anywhere useful means being captured at the far end. The throw is not the transport; it is the first half of it.
+
+Three properties of the Moon make the throw cheap, and each has a price.
+
+The escape speed is low. Keeping the same payload and the same \nAccelG\ g, a launcher on Earth would need a track \nEarthRatio\ times longer to reach Earth escape --- a track of a few hundred kilometres, which is not a thing that exists. The Moon's depth of gravity is the reason the machine is a few kilometres long instead of a few hundred, and gravity is also the reason the bucket needs no aerodynamic fairing and the track needs no tunnel.
+
+There is no atmosphere. That removes drag from the shot and weather from the schedule, and it takes away two things an earthly launcher depends on: there is nothing to carry heat away from a coil, and nothing to slow the bucket down. The catch track has to stop \nBucketKg\ kg electrically because nothing else will.
+
+Gravity is \nMoonG\ m/s$^2$. A completed segment weighs \nSegMassT\ t, which is \nSegWeightKN\ kN on the Moon: two people can steer it and cannot lift it. More important, the whole track is light enough to be flown in: \nTrackMassT\ t of segment, \nLoads\ landings of \nStarshipT\ t each, \nSegPerLoad\ segments to a landing. Once the machine is running, it repays that mass in \nPayback\ days at full rate. It cannot, however, launch its own first \nTrackMassT\ t: the track arrives by rocket before the track exists. That chicken-and-egg is not a flaw in the design; it is the bill.
+
+One number shows where the machine's real constraint lies. A lunar night is \nNightDays\ days, and \nPavgMW\ MW for \nNightDays\ days is \nNightTJ\ TJ that the sun does not supply. The array in the baseline is sized on average power --- \nSolarArea\ m$^2$, \nSolarHa\ ha at \nSolarKw\ kW/m$^2$ --- and a night is one hundred times that bank. KIT 40 has to choose: a site on a polar ridge with a horizon that keeps the sun, a reactor, or a machine that fires only on its lunar day. This book's baseline carries the array and leaves the choice open.
+
+\section{The acceleration trade}
+
+Acceleration is the one lever that changes everything at once. Track length falls with the square of the limit, the power at release rises with it, and the mass to be flown in follows the track. \tabref{tab:trade} is the whole trade, computed by the solver at four acceleration limits with everything else held at the baseline.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Track, pulse power and launch-vehicle loads against the payload's acceleration limit. Rows computed by \texttt{design/baseline.py}; the baseline row is the \nAccelG\ g case. \prov{CALC}}
+\label{tab:trade}
+\begin{tabular}{C{0.5in} C{0.72in} C{0.6in} C{0.78in} C{0.72in} C{0.55in}}
+\toprule
+\thd{limit (g)} & \thd{track (km)} & \thd{time (s)} & \thd{release (MW)} & \thd{track (t)} & \thd{loads} \\
+\midrule
+\input{sensitivity.tex}
+\end{tabular}
+\end{table}
+
+At \nAccelG\ g the track is \nTrackKm\ km and the release pulse is \nPtermMW\ MW. Halve the acceleration to 10 g and the track doubles to 29 km, the release power halves to 141 MW, and the mass to fly in grows to 4,231 t. Double it to 50 g and the track collapses to 5.9 km, the pulse rises to 706 MW, and the track mass falls to 1,411 t --- while the satellite has to survive 50 g, which is not a satellite so much as a ruggedised package. The baseline sits at 20 g because that is the acceleration this book assumes a first-generation satellite can be built to take. It is an assumption about the payload, not a law of the machine: KIT 60 owns it.
+
+\begin{whatit}{What the trade says}
+\begin{itemize}\small
+\item Track length buys power. Every reduction in acceleration halves the peak and squares the length.
+\item Track mass follows length, so the cheap pulse is the heavy machine.
+\item None of the four rows is cheaper to fly than the baseline except the last, and the last needs a payload that can take 100 g. The machine is not the bottleneck; the satellite is.
+\end{itemize}
+\end{whatit}
+
+\section{The eight kits}
+
+The machine is divided into nine kits. Each kit is a box that can be built, tested and accepted on its own, and each kit owns the numbers it is qualified to replace. The numbers this book starts from are first-order assumptions; the point of a kit is to turn them into measurements.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The kits. A kit owns the baseline inputs marked beside it; until the kit is built, those inputs stay assumptions. \prov{BOOK}}
+\label{tab:kits}
+\begin{tabularx}{\textwidth}{P{0.42in} Y P{1.42in}}
+\toprule
+\thd{Kit} & \thd{What is in the box} & \thd{What it settles} \\
+\midrule
+\kit{00} & Site: level ground, datum grid, landing pads, the survey the track is set out from & survey tolerance; site \\
+\kit{10} & Track: 1,714 segments of spine, coil, rail and bus bar --- this edition's sample & coil mass, structure mass \\
+\kit{20} & Bucket: carrier, pivot, release, the catch and its energy recovery & bucket mass, recovery \\
+\kit{30} & Loader: magazine and injector that put a satellite in the bucket every \nCadence\ s & cadence \\
+\kit{40} & Power: array, buffer, pulse-forming network, the night & array yield, drive efficiency \\
+\kit{50} & Control: sequence, interlocks, the firing decision and the abort & the safety case \\
+\kit{60} & Payload: the satellite, its \nAccelG\ g structure, release and capture & payload mass, acceleration limit \\
+\kit{70} & Assembly: bench, jig, crane, crew, the log that accepts a joint & assembly hours \\
+\kit{80} & Operations: shot log, inspection, spares, the year of \nShotsYr\ shots & availability \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This edition prints one kit as a sample: \kit{10}, written out to the pattern the other eight will follow. Each kit has the same six parts --- what it is, its bill of materials, its exploded plate, its numbered steps, what it takes on the Moon, and what it does not settle --- so that the finished book can be read with one hand and built with two.
+
+\section{Where the numbers come from}
+
+The studies behind this machine are half a century old and they are good. O'Neill proposed the mass driver launch concept in 1974; the MIT group built \emph{Mass Driver 1} in 1976--77 with about twenty coils, a 20 cm bucket, copper plumbing-tube rails and car batteries, and demonstrated it in May 1977. The 1978 MIT reference design threw 3.8 kg payloads at ten shots a second from a 232 t lunar driver, for a claimed 600,000 t a year at 2.4 km/s. The 1977 NASA Ames summer study (SP-428) put a number on the programme: 30,000 t a year, 227 t per shot, ten years, \$7 bn in 1975 dollars, \$15.86 a kilogram. Later work adds the pieces the seventies did not have: Roesler's 2013 mass model for a lunar launcher, the 2023 AFOSR work on scaling electromagnetic aircraft-launch hardware --- a 91 m linear motor that throws a 45 t aircraft to 240 km/h --- to lunar launch, and a 2026 dissertation whose study case is a 200 kg satellite at 20 g to 1.7--2.38 km/s, which is the same corner of the trade space ST-1 sits in.
+
+What none of them is, as far as this book's search found, is a parts list. Each gives a mission, a mass model and a cost; none gives a bill of materials with a sequence of steps, a part number on a drawing, or a number for what it takes to assemble a track on the Moon. That is the gap this book is written into, and KIT 70 --- the bench, the crane, the 41,088 bolts --- is the kit that no study prices.
+
+\begin{takeaway}{The four numbers to remember}
+\begin{itemize}\small
+\item \nDriveGJ\ GJ and \nPtermMW\ MW: what one shot costs and what it demands at the instant of release.
+\item \nTrackMassT\ t in \nLoads\ landings: the whole machine is flown in before it can throw anything.
+\item \nTonnage\ t a year: what it returns once it runs, repaying its own mass in \nPayback\ days.
+\item \nEscape\ m/s is the cliff, and the baseline clears it by \nVinf\ m/s.
+\end{itemize}
+\end{takeaway}

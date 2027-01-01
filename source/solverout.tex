@@ -1,0 +1,63 @@
+\par\vspace{8pt}\noindent{\ttfamily\bfseries\fontsize{7.4}{9}\selectfont\color{accent}\$ python3 design/baseline.py}\par
+\vspace{3pt}\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{3pt}
+\begin{outblock}
+ST-1  the reference satellite thrower
+==============================================
+payload 200 kg, bucket 400 kg, exit 2400 m/s, 20 g, cadence 90 s
+
+lunar escape
+  escape speed            2376.2 m/s
+  excess over escape       337.3 m/s
+  surface gravity          1.625 m/s2
+  Earth-site track          21.7x  (same payload, same g, 11186 m/s)
+
+kinematics
+  acceleration            196.13 m/s2
+  accelerator track       14.684 km  (14684 coils)
+  time on track            12.24 s
+  catch track (50 g)     5.874 km
+
+energy and power
+  kinetic per shot         1.728 GJ  (600 kg moving)
+  bucket energy            1.152 GJ
+  recovered at catch       0.806 GJ
+  drive input              1.418 GJ  (394 kWh, 7.09 MJ per kg of payload)
+  average power            15.75 MW
+  mean power in shot      115.87 MW
+  power at release        282.43 MW
+  solar array              45011 m2  (4.5 ha)
+  shot buffer              1.225 GJ  (340 kWh, refilled in 77.8 s)
+  one lunar night           20.1 TJ  (14.8 days at average power)
+
+throughput and mass
+  shots per year          350640  (960 per day)
+  payload per year         70128 t
+  track mass                2468 t  (120 kg/m, 1224 + 490 segments of 1.4 t)
+  launch-vehicle loads      24.7  (at 100 t each, 69 segments)
+  mass payback             12.86 days of full-rate running
+
+one segment (KIT 10)
+  coils                       12 x 90 kg  = 1080 kg
+  spine                      240 kg
+  rail                        72 kg
+  bus bar                     48 kg
+  segment total             1440 kg  (2.34 kN under lunar gravity)
+
+assembly (KIT 70)
+  segments                  1714  (1224 accelerator + 490 catch)
+  joints                    1712
+  flange bolts             41088  (24 per joint)
+  crew hours                5142  (2 crew, 1 h bench + 0.5 h line per segment)
+  bench days                 286  (1 bench team, 6 h days)
+  line days                  143  (not the bottleneck)
+  four bench teams            71  days
+  at 4x the bench time      1143  days
+
+acceleration trade
+       g   track km      t s release MW      track t      loads
+      10      29.37    24.47        141         4231       42.3
+      20      14.68    12.24        282         2468       24.7
+      50       5.87     4.89        706         1411       14.1
+     100       2.94     2.45       1412         1058       10.6
+\end{outblock}
+\par\vspace{2pt}\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{8pt}

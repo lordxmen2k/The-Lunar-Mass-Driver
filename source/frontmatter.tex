@@ -1,0 +1,166 @@
+% =====================================================================
+%  Front matter: half-title, title, copyright, notice, epigraph,
+%  contents, how to use this book.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.52in}
+{\sffamily\fontsize{31}{36}\selectfont\bfseries\color{txt}\raggedright
+\hyphenpenalty=10000\exhyphenpenalty=10000 The Lunar\\Mass Driver\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{18pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{16pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{12pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current to \bookFactsDate\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}
+Sample edition: \kit{10} written out in full\par}
+\vfill
+{\sffamily\footnotesize\color{txtdim}
+\url{https://\bookRepository}\par}
+\clearpage
+
+% ---- Copyright and notice ------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.50in}
+{\sffamily\bfseries\color{txt}\bookTitle\par}
+{\sffamily\small\color{txtdim}\bookSubtitle\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Copyright \bookCopyright\enspace\textperiodcentered\enspace \bookAuthor\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+Published by \bookImprint\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+\bookEdition\enspace\textperiodcentered\enspace Licensed under the \bookLicense\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+Source, data and code: \url{https://\bookRepository}\par}
+\vspace{16pt}
+\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{12pt}
+{\small\color{txtdim}
+This edition prints one kit --- KIT 10, the track --- as a sample of the form.
+Every number in it is computed by \file{design/baseline.py} in the repository and
+written into the pages by \file{build/make_numbers.py}; the script that prints the
+numbers and the pages that quote them cannot disagree, because they are the same
+values. Re-run the solver and the book changes with it.
+\par}
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.30in}
+\begin{notice}{What this book is, and what it is not}
+\small
+This is an engineering manual, not a proposal. It describes one reference machine,
+ST-1, in enough detail to price its parts and sequence its assembly, and it says
+plainly which of its numbers are measurements from the published work, which are
+computed by its own solver, and which are its own first-order assumptions. Every
+assumption carries a tag.
+
+It is not a claim that the machine has been built, funded or ordered. The lunar
+mass driver was demonstrated at bench scale in 1977 and studied continuously since;
+no full-scale lunar launcher exists. This book's contribution is the kit list that
+the studies never printed: the parts, the joints, the hours and the bolts.
+
+The plates are photorealistic impressions, made to show what the parts look like
+and how they relate. They are not scale drawings and they are not renderings of a
+built machine. Dimensions in the tables govern.
+\end{notice}
+\vfill
+{\hyphenpenalty=10000\exhyphenpenalty=10000
+\sffamily\fontsize{13}{19}\selectfont\color{txt}\itshape
+A mass driver does not carry its energy. It carries a sequence.\par}
+\vspace{12pt}
+{\ttfamily\footnotesize\color{accentdim}
+--- The Lunar Mass Driver\par}
+\vspace{0.30in}
+\clearpage
+
+% ---- Contents --------------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- How to use this book --------------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+The machine is divided into nine kits, numbered 00 to 80. A kit is a box: it has a
+bill of materials, a plate that shows its parts, a numbered sequence of steps, and a
+section that says what it takes to assemble on the Moon. This edition prints KIT 10
+in full as the pattern for the other eight.
+
+\subsection*{Parts}
+
+Every part has a number of the form \pn{10-02}: the kit, then the part. The number
+is repeated in the plate caption, in the bill of materials and in the step that
+installs it. A "YOU NEED" line at the foot of each step gives the parts, the tools
+and the checks that step consumes; nothing else should be on the bench.
+
+\subsection*{Where the numbers come from}
+
+Every number in this book comes from one of three places, and each is tagged where
+it is used.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.72in} Y}
+\toprule
+\thd{Tag} & \thd{Meaning} \\
+\midrule
+\prov{STUDY} & taken from the published work: the 1977--78 MIT mass-driver designs, the 1977 NASA Ames summer study, and later mass models \\
+\addlinespace
+\prov{CALC} & computed by this book's solver, \file{design/baseline.py}, from the inputs in Appendix A \\
+\addlinespace
+\prov{ASSUMED} & this book's first-order assumption. It is a placeholder with a number in it, and the kit that owns it exists to replace it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The solver is the spine of the book. It holds the inputs in one class, prints the
+arithmetic, and writes a JSON file that \file{build/make_numbers.py} turns into the
+numbers the pages print. If you disagree with the machine, change a line in
+\file{design/baseline.py}, run it, and the book rebuilds around your disagreement.
+
+\subsection*{The plates}
+
+Each kit has a plate of its parts and a plate of the thing installed. They are
+photorealistic impressions rather than drawings: they are there to show what a coil
+unit, a bus bar and a guide rail are, and how they sit together. Sizes, masses and
+quantities are in the tables, and the tables govern.
+
+\subsection*{Building it}
+
+There are two ways to read a kit: as a specification, one section at a time, or as
+a build, one step at a time. The steps assume a bench, a crane, a torque wrench and
+the log sheet. They do not assume that a step can be done twice cheaply: a segment
+tested on the bench is a segment that will not be sent back from the line.
+
+\clearpage

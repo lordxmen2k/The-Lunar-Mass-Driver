@@ -1,0 +1,37 @@
+% =====================================================================
+%  Back matter: the colophon.
+% =====================================================================
+\clearpage
+\chapter*{Colophon}
+\addcontentsline{toc}{chapter}{Colophon}
+\markboth{Colophon}{Colophon}
+
+\textbf{The Lunar Mass Driver} was typeset in Outfit, with DejaVu Sans Mono for
+code and figures, and Fira Math for mathematics. It runs to \bookPages\ pages and
+\bookWords\ words of prose. The plates were made for this book; the numbers were
+computed by \file{design/baseline.py} and typeset by \file{build/make_numbers.py}
+from the same JSON.
+
+The reference machine, ST-1, is this book's own baseline and no one else's. Its
+inputs are printed in full in Appendix A, tagged by provenance, so that a reader who
+disagrees with one of them can change it and rebuild.
+
+\vspace{10pt}
+\begin{takeaway}{The repository}
+\begin{itemize}\small
+\item \file{design/baseline.py} --- the solver: inputs, arithmetic, acceleration trade.
+\item \file{design/baseline.json} --- the output the pages are built from.
+\item \file{build/make_numbers.py} --- the gate between the solver and the type.
+\item \file{build/verify.py} --- the checks applied to the finished PDF.
+\item \file{figures/plates/} --- the plates as rendered, full resolution.
+\end{itemize}
+\end{takeaway}
+
+\vfill
+{\sffamily\small\color{txtdim}
+\bookTitle\enspace\textperiodcentered\enspace \bookEdition\enspace\textperiodcentered\enspace
+\bookImprint\par}
+\vspace{4pt}
+{\sffamily\small\color{txtdim}
+Licensed under the \bookLicense\par}
+\clearpage

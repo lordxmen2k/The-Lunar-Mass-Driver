@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic studio product photograph on a seamless dark charcoal background: an exploded view of a twelve-metre lunar mass-driver track segment, its parts floating in order along a diagonal line — a long dark steel truss spine, twelve identical coil units with copper windings, black laminated-iron cores and machined aluminium cases, a slim ceramic-faced guide rail, a copper bus bar with cylindrical connectors, and steel joint plates with bolts. Studio lighting with soft specular highlights on metal, shallow depth of field, engineering catalogue style, no text, no labels, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit10-studio"
+    },
+    {
+      "prompt": "Photorealistic wide photograph of a lunar surface installation at low sun: a long straight electromagnetic launcher track built from repeating dark steel segments stretching to the horizon across grey regolith, copper coil housings visible along its side, a flat ceramic guide rail on top, a field of solar panels and radiator fins beside it, airless black sky, Earth small above the horizon, long shadows in the dust, sharp detail, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit10-track"
+    },
+    {
+      "prompt": "Photorealistic long-exposure photograph from the lunar surface: a bright streak of light leaving the end of a long, low steel launch track and rising across a black sky, a low horizon of grey regolith, a distant field of solar panels, Earth visible above the horizon, no text, no people.",
+      "aspect_ratio": "3:2",
+      "area": "4K",
+      "output_file": "kit10-shot"
+    }
+  ]
+}

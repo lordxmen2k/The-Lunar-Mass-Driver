@@ -1,0 +1,158 @@
+% =====================================================================
+%  Chapter 2 — KIT 10, the track (the sample kit)
+% =====================================================================
+\platepage{0pt}{../figures/plates/kit10-track.jpg}{Plate 2.1 --- the track installed}{The accelerator as it sits on the site: repeating segments on adjustable feet, coil housings along the spine, a ceramic-faced rail on top, and the array field behind. This is an impression of the finished kit, not a scale drawing --- the dimensions in this chapter are the drawing.}
+
+\chapter{KIT 10 --- The Track}
+
+\dek{The line the bucket runs on: \nSegTotal\ segments of \nSegLen\ m, \nCoils\ coil units, \nTrackMassT\ t. This is the sample kit of this edition, and the pattern every other kit follows.}
+
+\begin{kitfacts}
+\kfact{\nSegTotal}{segments}\hfill
+\kfact{\nTrackMassT~t}{to be flown in}\hfill
+\kfact{\nLoads}{launch loads}\hfill
+\kfact{\nBenchDays}{bench days, 1 team}
+\end{kitfacts}
+
+\section{What this kit is}
+
+KIT 10 is two tracks. The accelerator is \nTrackKm\ km long and carries the bucket up to \nExitV\ m/s; the catch track is \nCatchKm\ km long and stops it again at \nCatchG\ g, returning \nRecovPct\ per cent of the bucket's energy to the bank. Both are built from the same segment, so both are one kit.
+
+The segment is \nSegLen\ m long and weighs \nSegMassT\ t. There are \nSegAccel\ accelerator segments and \nSegCatch\ catch segments, \nSegTotal\ in all: \nTrackMassT\ t, flown in \nLoads\ landings of \nStarshipT\ t, \nSegPerLoad\ segments to a landing. Every metre of track weighs \nKgPerM\ kg, and the split is the kit: \nCoilMass\ kg of coil unit at \nCoilPitch\ m pitch, and \nStructKgM\ kg of structure --- \nSpinePerM\ kg of spine, \nRailPerM\ kg of rail, \nBusPerM\ kg of bus bar.
+
+The distinction that matters when you build it: the coils do not touch the bucket. The bucket flies through the bore on a travelling field, and the rail alongside it is there to be the datum that the clearance is measured from, and to be the last thing that stops a bucket which has already gone wrong. Every tolerance in this kit is therefore a clearance, not a fit. A track that is 14.7 km long and a few millimetres out of line is not a slightly worse track; it is a machine that will strike its own bucket.
+
+\section{The bill of materials}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{One 12 m segment. The five parts are the whole kit; quantities are per segment except the bolt, which is per joint. Masses from \texttt{design/baseline.py}. \prov{ASSUMED} \prov{CALC}}
+\label{tab:bom}
+\begin{tabularx}{\textwidth}{P{0.44in} P{1.00in} C{0.26in} P{0.50in} Y P{0.42in}}
+\toprule
+\thd{Part} & \thd{Item} & \thd{Qty} & \thd{Mass} & \thd{Function} & \thd{Source} \\
+\midrule
+\pn{10-01} & Truss spine, 12 m, 6061-T6 aluminium & 1 & \nSegSpineKg~kg & Carries twelve coil bays; its flanges are the joint & \prov{ASSUMED} \\
+\addlinespace
+\pn{10-02} & Coil unit: copper winding, iron core, switch, case & \nSegCoils & \nCoilMass~kg & Accelerates the bucket; one unit per metre of track & \prov{ASSUMED} \\
+\addlinespace
+\pn{10-03} & Guide rail, ceramic-faced steel & 1 & \nSegRailKg~kg & The datum the bore clearance is set from; a last-resort keeper & \prov{ASSUMED} \\
+\addlinespace
+\pn{10-04} & Bus bar, copper, tap and cover & 1 & \nSegBusKg~kg & Carries the pulse from the tap to the twelve coils & \prov{ASSUMED} \\
+\addlinespace
+\pn{10-05} & Flange bolt, A286, per joint & \nBoltsJoint & --- & Closes the joint between segments & \prov{ASSUMED} \\
+\midrule
+\multicolumn{3}{@{}l}{\thd{One segment, bolted}} & \thd{\nSegMassT~t} & \thd{\nSegWeightKN~kN on the Moon} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two of these numbers are doing more work than they look. The \nCoilMass\ kg coil unit is the single most important assumption in the book: at \nCoilPitch\ m pitch it is three quarters of the mass of the track, and the whole \nTrackMassT\ t follows from it. The \nBoltsJoint\ bolts per joint is the smallest, and it is the one that decides how long the build takes.
+
+\section{The segment}
+
+\begin{plate}{../figures/plates/kit10-studio.jpg}{Plate 2.2 --- one segment, exploded}{Part of a twelve-bay segment lifted off the spine in order: the truss spine, the coil units with their copper windings and finned cases, the guide rail above, the copper bus bar, and the joint bracket at the end. The plate shows the order --- which is also the order of the steps below.}
+
+\end{plate}
+
+The segment is built on a bench and installed from it. That split is deliberate and it is what makes the numbers in the last section work: twelve coil units, a rail and a bus bar are bench work --- sitting down, with a torque driver and a meter --- while the line only receives a completed segment, sets it, bolts it and checks it. Everything that can be done badly is done where it can be fixed.
+
+\begin{step}{01}{Lay the spine on the bench}{\pn{10-01} $\times$ 1, a bench with four saddles, a square}
+Set the spine in the saddles, bay faces up, flange faces toward the ends of the bench. Check the flange faces are square to the bench datum before anything goes into a bay: a bow in the spine cannot be shimmed out later, because the rail will follow it. Write the spine's serial number against the segment number now; it is the only identity the finished segment will have.
+
+\end{step}
+
+\begin{step}{02}{Seat the coil units}{\pn{10-02} $\times$ \nSegCoils, locating pins, torque driver, plug gauge}
+Lower a coil unit into bay 1, seat it on its locating pin and run its clamp bolts finger-tight. Repeat for all \nSegCoils\ bays before torquing any of them --- the coil cases are stiff, and a first bay torqued down will pull the spine out of line for the other eleven. Torque in a second pass. Then pass the go/no-go plug through all \nSegCoils\ bores: it must go through on the go plug and must not go through on the oversize one.
+
+\end{step}
+
+\begin{step}{03}{Fit the guide rail}{\pn{10-03} $\times$ 1, rail clamps, gauge block, dial gauge}
+Clamp the rail along the spine with the ceramic face toward the bore, and set the clearance with the gauge block at each bay. The rail is the datum the bucket's clearance is measured from: a rail that wanders by a millimetre is a bucket strike at \nExitV\ m/s. Tighten the clamps from the centre bay outwards so that the last thing the rail does is straighten, not bend.
+
+\end{step}
+
+\begin{step}{04}{Fit the bus bar}{\pn{10-04} $\times$ 1, clips, tap spanner}
+Lay the bus bar in its clips on the outboard face, starting at the segment tap and working down the segment. Every coil gets its tap; the last bay's tap will bridge to the next segment. Leave the bridge cover off until the joint is made, and leave the tap end bagged --- it is the one exposed live surface on a completed segment.
+
+\end{step}
+
+\begin{step}{05}{Test the segment on the bench}{continuity meter, insulation tester, polarity jig, the log sheet}
+This is the step that decides whether the segment goes to the line. Ring every coil: its winding resistance must sit inside the band recorded on its own test sheet. Test insulation from winding to case and from turn to turn. Then check polarity at every bay: a reversed coil in the line is a brake, and no acceptance test at the line will find it as cheaply as this one does at the bench.
+
+\end{step}
+
+\begin{step}{06}{Lift the segment to the line}{crane, spreader bar, guide pins, jig feet}
+The completed segment weighs \nSegMassT\ t, which is \nSegWeightKN\ kN on the Moon: two people can steer it and cannot lift it. Sling it at the two hard points, lift it level, and offer it up to the open flange of the last segment with the guide pins in place. Set it down on the jig feet, not on the joint --- the flange is not a jack.
+
+\end{step}
+
+\begin{step}{07}{Bolt the joint}{\pn{10-05} $\times$ \nBoltsJoint, torque wrench, feeler gauge}
+Pull the flanges together with the guide pins still in, run the \nBoltsJoint\ bolts, and torque in a star pattern in two passes. Check the flange gap with the feeler at four points. Then bridge the bus bar across the joint, fit the bridge cover, and torque the cover too: a loose cover in a magnetic field is a piece of debris. One joint, \nBoltsJoint\ bolts; \nJoints\ joints in the whole track; \nBolts\ bolts, every one with a recorded torque.
+
+\end{step}
+
+\begin{step}{08}{Accept and record}{survey line, tap meter, reduced-energy test pulse, the log}
+Set the datum line out from the site reference to the new joint and record the error. Ring the bus from the segment tap to the last coil and across the joint. Fire the segment's test pulse at reduced energy and watch the pulse shape. Write the segment number, joint number, bolt torques, twelve coil readings and datum error into the record. The track is accepted joint by joint, not at the end --- a fault found on joint \nJoints\ is a fault found in the first fortnight, not in the year the machine is supposed to be throwing satellites.
+
+\end{step}
+
+\section{What it takes on the Moon}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Assembly take-off for KIT 10. Bench hours and line hours are this book's assumptions (\nBenchH\ h and \nLineH\ h per segment, \nCrewN\ crew, \nWorkday\ h days); the counts follow from the track length. \prov{ASSUMED} \prov{CALC}}
+\label{tab:takeoff}
+\begin{tabularx}{\textwidth}{P{1.62in} C{0.62in} Y}
+\toprule
+\thd{} & \thd{Value} & \thd{How it follows} \\
+\midrule
+Segments & \nSegTotal & \nSegAccel\ accelerator, \nSegCatch\ catch, \nSegLen\ m each \\
+Joints & \nJoints & one fewer than the segments in each track \\
+Flange bolts & \nBolts & \nBoltsJoint\ per joint \\
+Crew-hours & \nCrewHours & \nCrewN\ crew, \nBenchH\ h bench and \nLineH\ h line per segment \\
+Bench days & \nBenchDays & one bench team, \nWorkday\ h days; the bottleneck \\
+Line days & \nLineDays & one line team; never the bottleneck at this split \\
+Four bench teams & \nFourBenchDays & the same work, four benches in parallel \\
+At four times the bench time & \nSlowDays & the same work if the bench takes 4 h a segment \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table has one argument in it. The line team can set a segment every \nLineH\ hour and a half; the bench needs \nBenchH\ hour to make one. With one bench the line waits half its life, and with one bench the track takes \nBenchDays\ working days --- \nBenchWeeks\ weeks of a two-person crew, or most of a year of a lunar programme's construction budget. Multiply the bench time by four and the same track takes \nSlowDays\ days, three years and a bit. Divide it the other way --- four benches, four crews --- and it is \nFourBenchDays\ days. The bench is not a bottleneck that more people on the line can fix. KIT 70's real answer to the Moon is a factory, and this table is the proof that it has to be.
+
+The second argument is the mass. \nTrackMassT\ t arrives in \nLoads\ landings of \nStarshipT\ t, \nSegPerLoad\ segments at a time, and none of it can be thrown there by the machine it makes. When the track runs it repays that delivery in \nPayback\ days at full rate. The two numbers sit on either side of a decision: a programme that flies in \nTrackMassT\ t of track before its first satellite is a programme with a heavy front; a programme that never flies it in is a programme that never throws anything.
+
+\begin{whatit}{What the kit takes}
+\begin{itemize}\small
+\item Mass: \nTrackMassT\ t of segment, \nLoads\ landings, \nSegPerLoad\ segments each.
+\item Labour: \nCrewHours\ crew-hours --- \nCrewN\ people for \nBenchDays\ six-hour days on one bench.
+\item Bolts: \nBolts\ flange bolts, each with a recorded torque, and \nJoints\ joints to inspect.
+\item Tools: a bench with four saddles, a jig, a crane with a spreader bar, a torque wrench, a plug gauge, a survey line, a tap meter.
+\item Time: \nBenchDays\ days at one bench; \nFourBenchDays\ days at four; the difference is the whole argument for KIT 70.
+\end{itemize}
+\end{whatit}
+
+\section{Acceptance: what must be true}
+
+A segment is accepted when five things are recorded and nothing is open. The list is short because each item is a measurement, not an opinion.
+
+\begin{enumerate}\small
+\item Every coil rings in band, and all \nSegCoils\ in a segment have the same polarity as the segment before them.
+\item The bore passes the go plug and refuses the oversize plug, at every bay.
+\item Rail clearance is set and recorded at every bay, and the flange gap is closed at four points.
+\item The bus is continuous from the segment tap through all \nSegCoils\ coils and across the joint, and the pulse shape at reduced energy matches the reference trace.
+\item The joint's datum error against the site line is recorded and inside tolerance --- this book assumes one millimetre, and KIT 00 owns the survey that makes it meaningful.
+\end{enumerate}
+
+One failure does not show on a meter and is worth a rule of its own: regolith in the bore. A single grain of dust in a bore will score a bucket, and a scored bucket is a new bucket. The bores are capped at the bench and stay capped until the catch track is complete; the caps are part of KIT 70, not an afterthought.
+
+\section{What this kit does not settle}
+
+The \nCoilMass\ kg coil unit and the \nStructKgM\ kg per metre of structure are this book's assumptions, and they are the two numbers the whole track mass hangs on. A single prototype coil unit --- wound, cased, switched, weighed and pulsed to failure on a bench --- is the measurement that replaces them, and it is the first thing this kit should buy. Until then, \nTrackMassT\ t is a calculation and not a fact.
+
+Three more inputs belong to other kits and are used here as given: the \nBucketKg\ kg bucket and the \nRecovPct\ per cent recovery at catch (KIT 20), the \nDrivePct\ per cent drive efficiency and the \nSolarKw\ kW/m$^2$ array (KIT 40), and the \nBenchH\ hour and \nLineH\ hour per segment (KIT 70). Each is printed with a provenance tag wherever it appears, and each will be replaced by the kit that owns it.
+
+What this chapter has tried to show is the shape of the answer: a track is \nSegTotal\ segments, each is five parts, each part has a number, and the whole thing takes \nLoads\ landings and \nBolts\ bolts. A machine that can throw \nTonnage\ t a year is, before it is anything else, a pile of parts with a sequence. The sequence is the manual.

@@ -1,0 +1,1 @@
+{"code":0,"message":"ok","summary":"Batch processing completed: 3/3 succeeded","total_requested":3,"total_success":3,"total_failed":0,"success_items":[{"node_id":"480332839121266","file_name":"kit10-studio.jpg"},{"node_id":"480333315662026","file_name":"kit10-track.jpg"},{"node_id":"480332850204926","file_name":"kit10-shot.jpg"}],"failed_items":[]}

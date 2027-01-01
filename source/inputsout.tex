@@ -1,0 +1,37 @@
+\par\vspace{8pt}\noindent{\ttfamily\bfseries\fontsize{7.4}{9}\selectfont\color{accent}design/baseline.py --- class Inputs}\par
+\vspace{3pt}\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{3pt}
+\begin{outblock}
+class Inputs:
+    # --- payload and trajectory -------------------------------------
+    payload_kg: float = 200.0          # one satellite per shot [assumed]
+    bucket_kg: float = 400.0           # carrier, recovered after separation [study]
+    exit_v_ms: float = 2400.0          # lunar escape 2376 m/s + steering margin [study]
+    accel_g: float = 20.0              # payload limit [assumed]
+    # --- track -------------------------------------------------------
+    coil_pitch_m: float = 1.0          # one coil unit per metre [assumed]
+    coil_mass_kg: float = 90.0         # copper, iron, switch, casing per coil unit [assumed]
+    spine_kg_per_m: float = 20.0       # truss spine, end flanges included [assumed]
+    rail_kg_per_m: float = 6.0         # ceramic-faced guide rail [assumed]
+    bus_kg_per_m: float = 4.0          # bus bar and tap [assumed]
+    segment_length_m: float = 12.0     # one launch-vehicle bay length [assumed]
+    catch_decel_g: float = 50.0        # bucket deceleration after payload release [assumed]
+    catch_recovery_efficiency: float = 0.70
+    drive_efficiency: float = 0.65     # electrical to kinetic, pulse-forming network included
+    # --- operations --------------------------------------------------
+    cadence_s: float = 90.0            # one shot every 90 s
+    starship_payload_t: float = 100.0  # tonnes delivered to the lunar surface [assumed]
+    solar_array_kw_per_m2: float = 0.35  # array output on the lunar surface [assumed]
+    # --- assembly (KIT 70) -------------------------------------------
+    bolts_per_joint: float = 24.0      # flange bolts per segment joint [assumed]
+    bench_hours_per_segment: float = 1.0  # coils, rail, bus bar on the bench [assumed]
+    line_hours_per_segment: float = 0.5   # lift, set, bolt, continuity check [assumed]
+    crew_per_team: float = 2.0         # crew on a bench or a line team [assumed]
+    workday_h: float = 6.0             # productive hours per lunar working day [assumed]
+    bench_crews: float = 1.0           # bench teams working in parallel [assumed]
+    # --- lunar constants [study] -------------------------------------
+    moon_radius_m: float = 1737.4e3
+    moon_gm: float = 4.9048695e12
+    lunation_days: float = 29.53
+    earth_escape_v_ms: float = 11186.0   # for the launch-site comparison only
+\end{outblock}
+\par\vspace{2pt}\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{8pt}

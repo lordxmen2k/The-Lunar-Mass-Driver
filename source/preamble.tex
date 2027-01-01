@@ -1,0 +1,300 @@
+% =====================================================================
+%  The Lunar Mass Driver — A Kit-by-Kit Manual for a Satellite Thrower
+%  Preamble: identity, design tokens, page furniture, kit furniture.
+%  Typeset with XeLaTeX.
+% =====================================================================
+\input{identity.tex}
+\input{numbers.tex}
+
+\usepackage[table]{xcolor}
+
+% ---- Design tokens ------------------------------------------------------
+\definecolor{dbg}{HTML}{0C1216}
+\definecolor{panel}{HTML}{161F22}
+\definecolor{paneledge}{HTML}{2B3638}
+\definecolor{accent}{HTML}{DFA75E}
+\definecolor{accentdim}{HTML}{7C5D34}
+\definecolor{txt}{HTML}{EFE8DC}
+\definecolor{txtdim}{HTML}{A9A196}
+\definecolor{gridline}{HTML}{1A2226}
+\definecolor{amber}{HTML}{EDC07A}
+
+\newcommand{\szDisplay}{30}
+\newcommand{\szTitle}{19}
+\newcommand{\szSection}{12.4}
+\newcommand{\szSub}{10.6}
+\newcommand{\szBody}{10.2}
+\newcommand{\szCaption}{8.2}
+\newcommand{\szMeta}{7.4}
+
+% ---- Type system --------------------------------------------------------
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Outfit}[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]
+\setsansfont{Outfit}[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]
+\setmonofont{DejaVu Sans Mono}[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  ItalicFont={DejaVu Sans Mono}, BoldItalicFont={DejaVu Sans Mono Bold},
+  ItalicFeatures={FakeSlant=0.20}, BoldItalicFeatures={FakeSlant=0.20}]
+\setmathfont{FiraMath-Regular.otf}[
+  Path=/usr/share/texlive/texmf-dist/fonts/opentype/public/firamath/,
+  Extension = .otf, Ligatures = {TeX}, Scale = 1.0,
+  BoldFont = FiraMath-Regular.otf]
+
+\usepackage{textcomp}
+\usepackage{amsmath,bm}
+\usepackage{ragged2e}
+\usepackage{fvextra}
+\fvset{breaklines=true, breakanywhere=true, breakanywheresymbolpre={},
+  breaksymbolleft={}, breaksymbolright={}, fontsize=\footnotesize,
+  baselinestretch=1.0}
+
+\DefineVerbatimEnvironment{codeblock}{Verbatim}{
+  fontsize=\fontsize{6.8}{8.1}\selectfont, breaklines=true,
+  breakanywhere=true, breakanywheresymbolpre={},
+  breaksymbolleft={\textcolor{txtdim}{\tiny\ensuremath{\hookrightarrow}}},
+  breaksymbolright={}, fontfamily=tt, baselinestretch=1.0}
+\DefineVerbatimEnvironment{outblock}{Verbatim}{
+  fontsize=\fontsize{6.8}{8.1}\selectfont, breaklines=true,
+  breakanywhere=true, breakanywheresymbolpre={},
+  breaksymbolleft={\textcolor{txtdim}{\tiny\ensuremath{\hookrightarrow}}},
+  breaksymbolright={}, fontfamily=tt, baselinestretch=1.0}
+
+% ---- Packages -----------------------------------------------------------
+\usepackage[protrusion=false]{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{url}
+\usepackage{xurl}
+\urlstyle{tt}
+\makeatletter
+\def\UrlBreaks{\do\/\do\-\do\.\do\=\do\&\do\_\do\?\do\#\do\:\do\%\do\~\do\+}
+\makeatother
+\usepackage{seqsplit}
+\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+\newcommand{\file}[1]{\path{#1}}
+\usepackage[bookmarksdepth=3]{hyperref}
+\usepackage[english]{babel}
+\pgfplotsset{compat=1.18}
+
+% ---- Geometry -----------------------------------------------------------
+\usepackage[
+  paperwidth=6in, paperheight=9in,
+  inner=0.80in, outer=0.60in,
+  top=0.82in, bottom=0.78in,
+  headheight=20pt, headsep=13pt,
+  footskip=28pt
+]{geometry}
+
+% ---- Ground and rhythm --------------------------------------------------
+\pagecolor{dbg}
+\color{txt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt}
+\linespread{1.06}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\sloppy
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+
+\setlist[itemize]{leftmargin=1.15em,itemsep=3.2pt,topsep=4pt,parsep=0pt,
+  label=\textcolor{accent}{\textbullet}}
+\setlist[enumerate]{leftmargin=1.75em,labelwidth=1.25em,labelsep=0.5em,
+  itemsep=3.2pt,topsep=4pt,parsep=0pt,
+  label=\textcolor{accent}{\ttfamily\theenumi.}}
+\renewcommand{\labelitemii}{\textcolor{accent}{\textendash}}
+
+\DeclareRobustCommand{\thd}[1]{{\color{accent}\bfseries #1}}
+
+% ---- Kit furniture ------------------------------------------------------
+% A part number, as it is printed on the plate and in the table.
+\DeclareRobustCommand{\pn}[1]{\mbox{\ttfamily\color{accent}#1}}
+% Where a number comes from: STUDY (published work), CALC (this book's
+% solver), ASSUMED (this book's first-order assumption).
+\DeclareRobustCommand{\prov}[1]{{\ttfamily\fontsize{6.3}{7.4}\selectfont\color{txtdim}[#1]}}
+% A kit chip.
+\DeclareRobustCommand{\kit}[1]{{\setlength{\fboxsep}{3.2pt}\colorbox{panel}%
+  {\ttfamily\bfseries\fontsize{7.8}{9}\selectfont\color{accent}KIT~#1}}}
+% The line under a kit or chapter title.
+\newcommand{\dek}[1]{{\sffamily\fontsize{10.4}{14.6}\selectfont\color{txtdim}#1\par}%
+  \vspace{6pt}}
+% One fact in a spec strip: the number, then what it is.
+\DeclareRobustCommand{\spec}[2]{{\ttfamily\bfseries\fontsize{14}{16}\selectfont\color{accent}#1}%
+  \par\vspace{1pt}{\ttfamily\fontsize{6.4}{7.8}\selectfont\color{txtdim}\MakeUppercase{#2}}}
+% One cell of a spec strip. Four of them, with \hfill between, fill the line.
+\DeclareRobustCommand{\kfact}[2]{%
+  \parbox[t]{0.232\linewidth}{\raggedright
+    {\ttfamily\bfseries\fontsize{13.6}{16}\selectfont\color{accent}#1}\par
+    \vspace{2pt}{\ttfamily\fontsize{6.2}{7.6}\selectfont\color{txtdim}\MakeUppercase{#2}}}}
+\newenvironment{kitfacts}{%
+  \par\vspace{2pt}\noindent
+  \begin{tcolorbox}[enhanced,colback=panel,colframe=paneledge,boxrule=0.5pt,arc=0pt,
+    left=9pt,right=9pt,top=9pt,bottom=9pt,before skip=6pt,after skip=12pt]
+  \setlength{\parskip}{0pt}\noindent}%
+  {\par\end{tcolorbox}\par}
+
+% A build step: a numeral, an imperative, and what you need.
+\newtcolorbox{step}[3]{enhanced, colback=panel, colframe=paneledge,
+  boxrule=0.5pt, leftrule=2.2pt, arc=0pt, outer arc=0pt,
+  left=10pt, right=9pt, top=7pt, bottom=8pt,
+  fonttitle=\ttfamily\bfseries\fontsize{8.4}{10}\selectfont, coltitle=accent,
+  colbacktitle=panel, coltext=txt,
+  title={\textcolor{accent}{STEP~#1}\quad\textcolor{txt}{\sffamily\bfseries #2}},
+  after upper={\par\vspace{3pt}{\ttfamily\fontsize{6.5}{8.2}\selectfont
+    \color{txtdim}YOU NEED\quad #3}},
+  before skip=10pt, after skip=10pt}
+
+% ---- Headings -----------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\raggedright\color{txt}\thispagestyle{opener}}
+  {\ttfamily\fontsize{8.6}{10}\selectfont\color{accent}\MakeUppercase{\chaptername\ \thechapter}}
+  {6pt}{\fontsize{\szTitle}{23}\selectfont\color{txt}}
+  [\vspace{8pt}{\color{accent}\rule{\textwidth}{1.4pt}}]
+\titlespacing*{\chapter}{0pt}{-0.10in}{16pt}
+
+\titleformat{\section}
+  {\sffamily\bfseries\color{txt}}
+  {\textcolor{accent}{\ttfamily\large\thesection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+\titleformat{\subsection}
+  {\sffamily\bfseries\color{txt}}
+  {\textcolor{accent}{\ttfamily\normalsize\thesubsection}}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\color{txtdim}}
+  {\textcolor{accentdim}{\ttfamily\small\thesubsubsection}}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+
+% ---- Contents ------------------------------------------------------------
+\renewcommand{\cftchapfont}{\sffamily\bfseries\normalsize\color{txt}}
+\renewcommand{\cftsecfont}{\sffamily\normalsize\color{txtdim}}
+\renewcommand{\cftchappagefont}{\ttfamily\color{txtdim}}
+\renewcommand{\cftsecpagefont}{\ttfamily\color{txtdim}}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\listfigurename}{Plates}
+\renewcommand{\listtablename}{Tables}
+
+% ---- Running heads -------------------------------------------------------
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[LE]{\ttfamily\fontsize{\szMeta}{9}\selectfont\color{txtdim}%
+  \MakeUppercase{\bookTitle}}
+\fancyhead[RO]{\ttfamily\fontsize{\szMeta}{9}\selectfont\color{txtdim}%
+  \MakeUppercase{\leftmark}}
+\fancyfoot[C]{\ttfamily\fontsize{\szMeta}{9}\selectfont\color{txtdim}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{accentdim}\leaders\hrule height 0.35pt\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\ttfamily\fontsize{\szMeta}{9}\selectfont\color{txtdim}\thepage}}
+\fancypagestyle{opener}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\ttfamily\fontsize{\szMeta}{9}\selectfont\color{txtdim}\thepage}}
+
+% ---- Captions ------------------------------------------------------------
+\captionsetup{font=footnotesize,labelfont={tt,bf,color=accent},
+  textfont={color=txtdim},labelsep=period,width=0.96\textwidth,
+  justification=justified,singlelinecheck=false,skip=7pt}
+
+% ---- Cards ---------------------------------------------------------------
+\newtcolorbox{takeaway}[1]{enhanced, breakable, colback=panel,
+  colframe=paneledge, boxrule=0.5pt, leftrule=2.6pt, arc=0pt, outer arc=0pt,
+  left=10pt, right=9pt, top=8pt, bottom=8pt,
+  fonttitle=\ttfamily\bfseries\fontsize{8.2}{10}\selectfont, coltitle=accent,
+  colbacktitle=panel, coltext=txt, title={#1}, before skip=12pt, after skip=12pt}
+\newtcolorbox{whatit}[1]{enhanced, breakable, colback=panel,
+  colframe=paneledge, boxrule=0.5pt, leftrule=2.6pt, arc=0pt, outer arc=0pt,
+  left=10pt, right=9pt, top=8pt, bottom=8pt,
+  fonttitle=\ttfamily\bfseries\fontsize{8.2}{10}\selectfont, coltitle=accent,
+  colbacktitle=panel, coltext=txt, title={#1}, before skip=12pt, after skip=12pt}
+\newtcolorbox{notice}[1]{enhanced, breakable, colback=panel,
+  colframe=accent, boxrule=1.4pt, arc=0pt, outer arc=0pt,
+  left=10pt, right=9pt, top=8pt, bottom=8pt,
+  fonttitle=\ttfamily\bfseries\fontsize{8.6}{10}\selectfont, coltitle=accent,
+  colbacktitle=panel, coltext=txt, title={#1}, before skip=12pt, after skip=12pt}
+
+% ---- Plate on the page ---------------------------------------------------
+% A full-measure plate with a kicker and a caption, in the flow of the text.
+\newenvironment{plate}[3]{%
+  \par\vspace{8pt}\noindent
+  \begin{minipage}{\textwidth}\raggedright
+  \includegraphics[width=\textwidth]{#1}\par
+  \vspace{7pt}\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{5pt}
+  \noindent{\ttfamily\fontsize{7.4}{9}\selectfont\color{accent}\MakeUppercase{#2}}\par
+  \vspace{2pt}\noindent{\small\color{txtdim}#3\par}%
+  \end{minipage}\par\vspace{8pt}}{}
+
+% A plate on a page of its own: #1 height (0pt for full measure), #2 file,
+% #3 kicker, #4 caption.
+\newcommand{\platepage}[4]{%
+  \clearpage\thispagestyle{empty}%
+  \vspace*{\fill}%
+  {\centering
+    \ifdim #1>0pt
+      \includegraphics[height=#1,keepaspectratio]{#2}\par
+    \else
+      \includegraphics[width=\textwidth]{#2}\par
+    \fi}%
+  \vspace{10pt}%
+  \noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{6pt}%
+  \noindent{\ttfamily\fontsize{7.6}{9.4}\selectfont\color{accent}\MakeUppercase{#3}}\par
+  \vspace{3pt}%
+  \noindent{\small\color{txtdim}#4\par}%
+  \vfill\clearpage}
+
+% ---- Cross-reference helpers ---------------------------------------------
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+
+% ---- Hyperref -------------------------------------------------------------
+\hypersetup{
+  pdftitle={The Lunar Mass Driver: A Kit-by-Kit Manual for a Satellite Thrower},
+  pdfauthor={Gerald Enrique Nelson Mc Kenzie},
+  pdfsubject={How a lunar electromagnetic mass driver is built, part by part, and what assembly on the Moon takes},
+  pdfkeywords={lunar mass driver; electromagnetic launcher; satellite thrower; coilgun; kit; assembly; Moon; engineering},
+  pdfcreator={Tico Internet LLC},
+  colorlinks=true,
+  linkcolor=accent, citecolor=accent, urlcolor=accent,
+  bookmarksnumbered=true, bookmarksopen=true
+}
+\makeatletter
+\let\Hy@levelcheck\relax
+\makeatother
+
+% ---- Build-generated values ----------------------------------------------
+\IfFileExists{generated.tex}{\input{generated.tex}}{%
+  \providecommand{\bookPages}{--}\providecommand{\bookWords}{--}}
